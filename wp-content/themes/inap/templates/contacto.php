@@ -9,7 +9,7 @@ defined('ABSPATH') || exit;
 $t = 'inap_contacto_txt';
 $estado = sanitize_key($_GET['mensaje'] ?? '');
 $campos_error = $estado === 'error' ? explode(',', sanitize_text_field(wp_unslash($_GET['campos'] ?? ''))) : [];
-$previo = $estado === 'error' ? inap_contacto_previo() : [];
+$previo = in_array($estado, ['error', 'expirado', 'limite'], true) ? inap_contacto_previo() : [];
 $campo = fn (string $id, string $label, array $o = []) => inap_campo($id, $label, $o, (string) ($previo[$id] ?? ''), in_array($id, $campos_error, true) ? ($o['error'] ?? '') : '');
 $c = inap_contacto_vars(false);
 $correo = inap_ajuste('inap_ajustes', 'correo');

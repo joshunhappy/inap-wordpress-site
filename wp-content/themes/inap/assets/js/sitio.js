@@ -43,6 +43,10 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-barra]')) closeMega();
   });
+  // Con teclado: el panel se cierra cuando el foco sale del botón y de su panel (Tab después del último enlace).
+  megaButtons.forEach((b) => b.closest('li')?.addEventListener('focusout', (e) => {
+    if (b.getAttribute('aria-expanded') === 'true' && e.relatedTarget && !b.closest('li').contains(e.relatedTarget)) closeMega();
+  }));
 
   /* ── Menú de celular: <dialog> con showModal(); la lupa abre el menú y enfoca el buscador ── */
   const menu = $('#nav-menu');
@@ -109,13 +113,23 @@
     const out = $('#' + input.id + '-nombre');
     input.addEventListener('change', () => {
       const f = input.files[0];
-      if (f && f.size > +input.dataset.max) {
+      // Error con el ícono circle-alert, como el Field de Figma (State=Error).
+      const error = f && f.size > +input.dataset.max;
+      out.classList.toggle('text-error-text', error);
+      out.classList.toggle('text-base-content/60', !error);
+      out.classList.toggle('font-medium', error);
+      out.classList.toggle('flex', error);
+      out.classList.toggle('items-start', error);
+      out.classList.toggle('gap-1.5', error);
+      if (error) {
         input.value = '';
-        out.textContent = `«${f.name}» pesa más de 10 MB. Elige un archivo más pequeño.`;
-        out.classList.add('text-error-text');
+        const sprite = document.querySelector('use[href*="lucide/sprite.svg"]')?.getAttribute('href').split('#')[0];
+        out.innerHTML = sprite
+          ? `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0"><use href="${sprite}#circle-alert" /></svg>`
+          : '';
+        out.append(Object.assign(document.createElement('span'), { textContent: `«${f.name}» pesa más de 10 MB. Elige un archivo más pequeño.` }));
         return;
       }
-      out.classList.remove('text-error-text');
       out.textContent = f ? f.name : 'Ningún archivo seleccionado';
     });
   });

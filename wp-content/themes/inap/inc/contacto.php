@@ -131,18 +131,9 @@ function inap_contacto_recibir(): void
         exit;
     };
 
-    if (!wp_verify_nonce($_POST['_inap'] ?? '', 'inap_contacto')) {
-        $volver(['mensaje' => 'expirado']);
-    }
     // Campo trampa, invisible para las personas: si viene lleno, es un robot. Se le responde como si nada.
     if (trim((string) ($_POST['sitio_web'] ?? '')) !== '') {
         $volver(['mensaje' => 'enviado']);
-    }
-    // Hasta 5 mensajes cada 10 minutos desde la misma conexión.
-    $ip = 'inap_contacto_ip_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
-    $veces = (int) get_transient($ip);
-    if ($veces >= 5) {
-        $volver(['mensaje' => 'limite']);
     }
 
     $d = [];
@@ -152,6 +143,23 @@ function inap_contacto_recibir(): void
     $d['tema'] = sanitize_text_field(wp_unslash($_POST['tema'] ?? ''));
     $d['mensaje'] = mb_substr(trim(sanitize_textarea_field(wp_unslash($_POST['mensaje'] ?? ''))), 0, 5000);
 
+    // Si el mensaje no sale, lo escrito vuelve al formulario. La URL lleva solo una clave al azar, nunca los datos.
+    $devolver = function (array $args) use ($d, $volver): never {
+        $clave = wp_generate_password(20, false);
+        set_transient("inap_contacto_{$clave}", $d, 10 * MINUTE_IN_SECONDS);
+        $volver($args + ['datos' => $clave]);
+    };
+
+    if (!wp_verify_nonce($_POST['_inap'] ?? '', 'inap_contacto')) {
+        $devolver(['mensaje' => 'expirado']);
+    }
+    // Hasta 5 mensajes cada 10 minutos desde la misma conexión.
+    $ip = 'inap_contacto_ip_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $veces = (int) get_transient($ip);
+    if ($veces >= 5) {
+        $devolver(['mensaje' => 'limite']);
+    }
+
     $temas = array_column(inap_contacto_temas(), 'correo', 'tema');
     $errores = array_keys(array_filter([
         'correo' => !is_email($d['correo']),
@@ -159,9 +167,7 @@ function inap_contacto_recibir(): void
         'mensaje' => $d['mensaje'] === '',
     ]));
     if ($errores) {
-        $clave = wp_generate_password(20, false);
-        set_transient("inap_contacto_{$clave}", $d, 10 * MINUTE_IN_SECONDS);
-        $volver(['mensaje' => 'error', 'campos' => implode(',', $errores), 'datos' => $clave]);
+        $devolver(['mensaje' => 'error', 'campos' => implode(',', $errores)]);
     }
     set_transient($ip, $veces + 1, 10 * MINUTE_IN_SECONDS);
 

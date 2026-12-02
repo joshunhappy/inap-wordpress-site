@@ -5,7 +5,7 @@
 
 defined('ABSPATH') || exit;
 
-const INAP_VERSION = '0.9.0';
+const INAP_VERSION = '0.9.1';
 
 require_once __DIR__ . '/inc/ajustes.php';
 require_once __DIR__ . '/inc/menus.php';
@@ -117,7 +117,8 @@ function inap_campo(string $id, string $label, array $o = [], string $valor = ''
     };
     return '<fieldset class="fieldset min-w-0 flex-1 p-0"><label class="fieldset-legend" for="' . esc_attr($id) . '">' . esc_html($label) . '</label>' . $control
         . ($ayuda ? '<p id="' . esc_attr($id) . '-ayuda" class="label whitespace-normal text-base-content/60">' . esc_html($ayuda) . '</p>' : '')
-        . ($error ? '<p id="' . esc_attr($id) . '-error" class="label whitespace-normal text-error-text">' . esc_html($error) . '</p>' : '')
+        // Error como en Figma (Field, State=Error): ícono circle-alert de 16 px + texto Medium en error-text.
+        . ($error ? '<p id="' . esc_attr($id) . '-error" class="flex items-start gap-1.5 text-sm font-medium text-error-text">' . inap_icon('circle-alert', 16, 'mt-0.5 shrink-0') . '<span>' . esc_html($error) . '</span></p>' : '')
         . '</fieldset>';
 }
 

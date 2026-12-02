@@ -134,7 +134,7 @@ function inap_cabecera(): string
     $principal = inap_menu('principal');
     $utilidad = inap_menu('utilidad');
 
-    $items = $paneles = $secciones = [];
+    $items = $secciones = [];
     foreach ($principal as $i => $nodo) {
         $item = $nodo['item'];
         if (!$nodo['hijos']) {
@@ -143,7 +143,7 @@ function inap_cabecera(): string
             $secciones[] = inap_tpl('movil-enlace', ['titulo' => esc_html($movil)] + inap_menu_vars($item));
             continue;
         }
-        $items[] = inap_tpl('nav-mega', ['i' => $i] + inap_menu_vars($item));
+        $boton = inap_tpl('nav-mega', ['i' => $i] + inap_menu_vars($item));
 
         $columnas = $grupos = [];
         foreach ($nodo['hijos'] as $c => $col) {
@@ -165,7 +165,10 @@ function inap_cabecera(): string
             'hub_url' => esc_url($item->url ?: '#'),
             'lateral' => inap_mega_lateral($item),
         ]);
-        $paneles[] = str_replace('<div id="nav-mega-' . $i . '" class="', '<div id="nav-mega-' . $i . '" hidden class="', $panel);
+        $panel = str_replace('<div id="nav-mega-' . $i . '" class="', '<div id="nav-mega-' . $i . '" hidden class="', $panel);
+        // El panel va justo después de su botón (dentro del mismo <li>) para que el siguiente Tab entre a sus
+        // enlaces (WCAG 2.1.1). Se posiciona contra la barra fija, a todo el ancho, igual que antes.
+        $items[] = str_replace('</button></li>', '</button><div class="absolute inset-x-0 top-full"><div class="mx-auto mt-2 max-w-360 px-20">' . $panel . '</div></div></li>', $boton);
 
         $movil = get_post_meta($item->ID, '_inap_movil', true) ?: $item->title;
         $secciones[] = inap_tpl('movil-seccion', ['id' => "nav-sec-{$i}", 'titulo' => esc_html($movil), 'grupos' => inap_tpl_lista($grupos)]);
@@ -184,8 +187,7 @@ function inap_cabecera(): string
     // El buscador de la barra de escritorio ya usa id="nav-q": el del menú de celular lleva otro.
     $menu_movil = str_replace(['for="nav-q"', 'id="nav-q"'], ['for="movil-q"', 'id="movil-q"'], $menu_movil);
 
-    return '<div class="sticky -top-9 z-40 hidden lg:block" data-barra>' . $escritorio
-        . '<div class="absolute inset-x-0 top-full"><div class="mx-auto mt-2 max-w-360 px-20">' . implode('', $paneles) . '</div></div></div>'
+    return '<div class="sticky -top-9 z-40 hidden lg:block" data-barra>' . $escritorio . '</div>'
         . '<div class="sticky top-0 z-30 lg:hidden" data-barra-movil>' . inap_tpl('header-mobile', $enlaces) . $menu_movil . '</div>';
 }
 

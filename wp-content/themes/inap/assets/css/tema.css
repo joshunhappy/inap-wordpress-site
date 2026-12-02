@@ -81,3 +81,10 @@ html {
 .inap-texto img { max-width: 100%; height: auto; border-radius: var(--radius-box); }
 .inap-texto figcaption { font-size: 0.875rem; line-height: 1.25rem; color: var(--color-neutral-text); }
 .inap-texto iframe { max-width: 100%; }
+
+/* Títulos con palabras largas («remuneraciones») en pantallas angostas o con zoom alto (WCAG 1.4.10, 320 px):
+   la palabra se parte en lugar de salirse; debajo de 360 px, con guion (lang="es-GT"). */
+h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 359px) {
+  h1, h2, h3 { hyphens: auto; }
+}

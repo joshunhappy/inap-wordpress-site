@@ -45,15 +45,16 @@ inap_back_link($t('titulo'), $lista);
     <section aria-label="Datos del evento" class="flex flex-col gap-5 rounded-xl bg-surface-muted p-6">
       <?php if ($datos) : ?>
         <dl class="flex flex-col gap-4">
+          <?php /* dl > div > dt + dd (HTML válido): el ícono va dentro del dt, a la izquierda de los dos renglones. */ ?>
           <?php foreach ($datos as [$icono, $etiqueta, $valor]) : ?>
-            <div class="flex items-start gap-3">
-              <?php echo inap_icon($icono, 20, 'shrink-0 text-primary-text'); ?>
-              <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                <dt class="text-sm text-neutral-text"><?php echo esc_html($etiqueta); ?></dt>
-                <dd class="text-base text-base-content">
-                  <?php echo $etiqueta === 'Fecha' ? '<time datetime="' . esc_attr($e['iso']) . '">' . esc_html($valor) . '</time>' : esc_html($valor); ?>
-                </dd>
-              </div>
+            <div class="relative flex min-w-0 flex-col gap-0.5 ps-8">
+              <dt class="text-sm text-neutral-text">
+                <?php echo inap_icon($icono, 20, 'absolute top-0 left-0 text-primary-text'); ?>
+                <?php echo esc_html($etiqueta); ?>
+              </dt>
+              <dd class="text-base text-base-content">
+                <?php echo $etiqueta === 'Fecha' ? '<time datetime="' . esc_attr($e['iso']) . '">' . esc_html($valor) . '</time>' : esc_html($valor); ?>
+              </dd>
             </div>
           <?php endforeach; ?>
         </dl>
