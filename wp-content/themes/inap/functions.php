@@ -5,7 +5,7 @@
 
 defined('ABSPATH') || exit;
 
-const INAP_VERSION = '0.9.1';
+const INAP_VERSION = '0.10.1';
 
 require_once __DIR__ . '/inc/ajustes.php';
 require_once __DIR__ . '/inc/menus.php';
@@ -27,6 +27,7 @@ function inap_semilla(): void
     inap_semilla_eventos();
     inap_semilla_noticias();
     inap_semilla_contacto();
+    inap_ajustes_actualizar_defectos();
 }
 
 /*

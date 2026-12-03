@@ -251,7 +251,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
             'Unidad de Información Pública' => [
                 'ayuda' => 'Aparece en el inicio de Transparencia, en Información pública de oficio y en el aviso de plazo.',
                 'campos' => [
-                    ['correo', 'Correo', 'email', 'transparencia@inap.gob.gt', ''],
+                    ['correo', 'Correo', 'email', 'transparencia@inap.gob.gt', 'También recibe las solicitudes de información del formulario. Cada solicitud queda guardada en Transparencia › Solicitudes.'],
                     ['telefono', 'Teléfono', 'text', '2419-8181', ''],
                     ['direccion', 'Dirección', 'text', 'Boulevard Los Próceres 16-40, zona 10, Ciudad de Guatemala', ''],
                     ['dias', 'Días hábiles para responder', 'number', '10', 'La ley da 10 días hábiles.'],
@@ -266,11 +266,12 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                     ['ley_titulo', 'Recuadro de la ley: título', 'text', 'Ley de Acceso a la Información Pública', ''],
                     ['ley_texto', 'Recuadro de la ley: texto', 'textarea', 'Decreto 57-2008 del Congreso de la República. Define qué información deben publicar las instituciones y cómo pedirla.', ''],
                     ['ipo_descripcion', 'Tarjeta «Información pública de oficio»: texto', 'textarea', 'Los 29 numerales del artículo 10: estructura, presupuesto, compras, contrataciones, viáticos y más.', 'La fecha de actualización se calcula con los numerales.'],
-                    ['presupuestaria_descripcion', 'Tarjeta «Transparencia presupuestaria»: texto', 'textarea', 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón.', ''],
+                    ['presupuestaria_descripcion', 'Tarjeta «Transparencia presupuestaria»: texto', 'textarea', 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón, según la Ley Orgánica del Presupuesto (Decreto 101-97).', ''],
                     ['presupuestaria_meta', 'Tarjeta «Transparencia presupuestaria»: línea inferior', 'text', 'Actualizado el 5 nov. 2026', ''],
-                    ['rendicion_descripcion', 'Tarjeta «Rendición de cuentas»: texto', 'textarea', 'Informes cada cuatro meses sobre cómo INAP usa su presupuesto y qué resultados obtiene.', ''],
+                    ['rendicion_descripcion', 'Tarjeta «Rendición de cuentas»: texto', 'textarea', 'Informes cada cuatro meses sobre cómo INAP usa su presupuesto y qué resultados obtiene, según la Ley Orgánica del Presupuesto (Decreto 101-97).', ''],
                     ['rendicion_meta', 'Tarjeta «Rendición de cuentas»: línea inferior', 'text', 'Informes desde 2021', ''],
                     ['solicitud_intro', 'Formulario: introducción', 'textarea', 'Pide la información pública que no encuentres en esta página. La respuesta llega al correo que indiques.', ''],
+                    ['solicitud_gracias', 'Formulario: aviso al enviar', 'textarea', 'Recibimos tu solicitud. La Unidad de Información Pública te responderá al correo que indicaste.', 'Después sale el plazo de respuesta.'],
                 ],
             ],
             'Información pública de oficio' => [

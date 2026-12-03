@@ -302,11 +302,71 @@ function inap_tp_contacto(string $icono, string $html, string $icon_color = 'tex
 /* ── Formulario de solicitud ──────────────────────────────────────────────── */
 
 /*
-  Entorno de prueba: valida y vuelve a la página, pero no envía ni guarda la solicitud.
-  Falta definir con la Unidad de Información Pública cómo se reciben (correo, sistema propio).
+  Cada solicitud se guarda en Transparencia › Solicitudes (aunque el correo falle) y se envía al
+  correo de la Unidad de Información Pública (Transparencia › Textos y ajustes). El archivo de apoyo
+  va adjunto en el correo y no se guarda en el sitio: puede traer datos personales.
 */
-/** Campos de texto opcionales del formulario (correo y pedido se validan aparte). */
-const INAP_TP_CAMPOS = ['nombre', 'apellidos', 'tipo_id', 'numero_id', 'telefono'];
+const INAP_SOLICITUD = 'inap_solicitud';
+/** Campos de texto del formulario, con su etiqueta (correo y pedido se validan aparte). */
+const INAP_TP_CAMPOS = ['nombre' => 'Nombre', 'apellidos' => 'Apellidos', 'tipo_id' => 'Tipo de identificación', 'numero_id' => 'Número de identificación', 'correo' => 'Correo', 'telefono' => 'Teléfono'];
+const INAP_TP_ARCHIVO_TIPOS = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png'];
+const INAP_TP_ARCHIVO_MAX = 10 * MB_IN_BYTES;
+
+/* Solicitudes recibidas: se leen, no se editan. */
+
+add_action('init', function () {
+    register_post_type(INAP_SOLICITUD, [
+        'labels' => [
+            'name' => 'Solicitudes', 'singular_name' => 'Solicitud', 'all_items' => 'Solicitudes', 'edit_item' => 'Solicitud',
+            'search_items' => 'Buscar solicitudes', 'not_found' => 'Aún no hay solicitudes.', 'not_found_in_trash' => 'No hay solicitudes en la papelera.',
+        ],
+        'public' => false,
+        'show_ui' => true,
+        'show_in_menu' => 'edit.php?post_type=' . INAP_TP_TIPO,
+        'supports' => false,
+        'capability_type' => 'page',
+        'capabilities' => ['create_posts' => 'do_not_allow'],
+        'map_meta_cap' => true,
+    ]);
+});
+
+add_filter('manage_' . INAP_SOLICITUD . '_posts_columns', fn ($c) => [
+    'cb' => $c['cb'], 'title' => 'Persona', 'inap_correo' => 'Correo de la persona', 'inap_enviado' => 'Aviso por correo', 'date' => 'Recibida',
+]);
+add_action('manage_' . INAP_SOLICITUD . '_posts_custom_column', function ($col, $id) {
+    if ($col === 'inap_correo') {
+        $correo = (string) get_post_meta($id, '_inap_correo', true);
+        echo '<a href="mailto:' . esc_attr($correo) . '">' . esc_html($correo) . '</a>';
+    } elseif ($col === 'inap_enviado') {
+        $a = (string) get_post_meta($id, '_inap_destinatario', true);
+        echo get_post_meta($id, '_inap_enviado', true) === '1' ? esc_html("Enviada a {$a}") : '<strong>No se pudo enviar</strong> (léela aquí)';
+    }
+}, 10, 2);
+
+add_action('add_meta_boxes_' . INAP_SOLICITUD, function () {
+    add_meta_box('inap_solicitud', 'Solicitud de información', function (WP_Post $post) {
+        echo '<table class="form-table" role="presentation"><tbody>';
+        foreach (INAP_TP_CAMPOS as $k => $etiqueta) {
+            $v = (string) get_post_meta($post->ID, "_inap_{$k}", true);
+            $html = $k === 'correo' && $v !== '' ? '<a href="mailto:' . esc_attr($v) . '">' . esc_html($v) . '</a>' : esc_html($v ?: '—');
+            echo '<tr><th scope="row">' . esc_html($etiqueta) . '</th><td>' . $html . '</td></tr>';
+        }
+        echo '<tr><th scope="row">Información que pide</th><td>' . nl2br(esc_html($post->post_content)) . '</td></tr>';
+        $archivo = (string) get_post_meta($post->ID, '_inap_archivo', true);
+        echo '<tr><th scope="row">Archivo de apoyo</th><td>' . esc_html($archivo !== '' ? "{$archivo} (va adjunto en el correo; no se guarda en el sitio)" : '—') . '</td></tr>';
+        $a = (string) get_post_meta($post->ID, '_inap_destinatario', true);
+        $estado = get_post_meta($post->ID, '_inap_enviado', true) === '1'
+            ? "Se envió a {$a}."
+            : "No se pudo enviar por correo a {$a}. Atiéndela desde aquí" . ($archivo !== '' ? ' y pide el archivo a la persona.' : '.');
+        echo '<tr><th scope="row">Aviso por correo</th><td>' . esc_html($estado) . '</td></tr>';
+        echo '</tbody></table>';
+        echo '<p>El plazo de respuesta cuenta desde la fecha en que se recibió. Responde a la persona desde el correo de la Unidad.</p>';
+    }, INAP_SOLICITUD, 'normal', 'high');
+    remove_meta_box('submitdiv', INAP_SOLICITUD, 'side');
+    remove_meta_box('slugdiv', INAP_SOLICITUD, 'normal');
+});
+
+/* Recibir el formulario. */
 
 /** Lo que la persona escribió antes de un error, una sola vez. */
 function inap_tp_solicitud_previa(): array
@@ -325,32 +385,95 @@ add_action('admin_post_inap_solicitud', 'inap_tp_recibir_solicitud');
 
 function inap_tp_recibir_solicitud(): void
 {
-    $volver = inap_tp_url() . '#solicitud';
-    if (!wp_verify_nonce($_POST['_inap'] ?? '', 'inap_solicitud')) {
-        wp_safe_redirect(add_query_arg('solicitud', 'expirada', $volver));
+    $volver = function (array $args): never {
+        wp_safe_redirect(add_query_arg($args, inap_tp_url()) . '#solicitud');
         exit;
+    };
+
+    // Campo trampa, invisible para las personas: si viene lleno, es un robot. Se le responde como si nada.
+    if (trim((string) ($_POST['sitio_web'] ?? '')) !== '') {
+        $volver(['solicitud' => 'enviada']);
     }
-    $correo = sanitize_email(wp_unslash($_POST['correo'] ?? ''));
-    $pedido = trim(sanitize_textarea_field(wp_unslash($_POST['pedido'] ?? '')));
-    $errores = [];
-    if (!is_email($correo)) {
-        $errores[] = 'correo';
+
+    $d = [];
+    foreach (array_keys(INAP_TP_CAMPOS) as $k) {
+        $d[$k] = mb_substr(sanitize_text_field(wp_unslash($_POST[$k] ?? '')), 0, 200);
     }
-    if ($pedido === '') {
-        $errores[] = 'pedido';
-    }
-    $args = ['solicitud' => 'prueba'];
-    if ($errores) {
-        // Lo escrito vuelve al formulario. La URL lleva solo una clave al azar, nunca los datos.
-        $datos = ['correo' => sanitize_text_field(wp_unslash($_POST['correo'] ?? '')), 'pedido' => $pedido];
-        foreach (INAP_TP_CAMPOS as $c) {
-            $datos[$c] = sanitize_text_field(wp_unslash($_POST[$c] ?? ''));
-        }
-        $datos['archivo'] = !empty($_FILES['archivo']['name']);
+    $d['pedido'] = mb_substr(trim(sanitize_textarea_field(wp_unslash($_POST['pedido'] ?? ''))), 0, 5000);
+    $archivo = $_FILES['archivo'] ?? null;
+    $hay_archivo = is_array($archivo) && ($archivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+
+    // Si la solicitud no sale, lo escrito vuelve al formulario. La URL lleva solo una clave al azar, nunca los datos.
+    $devolver = function (array $args) use ($d, $hay_archivo, $volver): never {
         $clave = wp_generate_password(20, false);
-        set_transient("inap_solicitud_{$clave}", $datos, 10 * MINUTE_IN_SECONDS);
-        $args = ['solicitud' => 'error', 'campos' => implode(',', $errores), 'datos' => $clave];
+        set_transient("inap_solicitud_{$clave}", $d + ['archivo' => $hay_archivo], 10 * MINUTE_IN_SECONDS);
+        $volver($args + ['datos' => $clave]);
+    };
+
+    if (!wp_verify_nonce($_POST['_inap'] ?? '', 'inap_solicitud')) {
+        $devolver(['solicitud' => 'expirada']);
     }
-    wp_safe_redirect(add_query_arg($args, inap_tp_url()) . '#solicitud');
-    exit;
+    // Hasta 5 solicitudes cada 10 minutos desde la misma conexión.
+    $ip = 'inap_solicitud_ip_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $veces = (int) get_transient($ip);
+    if ($veces >= 5) {
+        $devolver(['solicitud' => 'limite']);
+    }
+
+    $ext = $hay_archivo ? strtolower(pathinfo((string) $archivo['name'], PATHINFO_EXTENSION)) : '';
+    $errores = array_keys(array_filter([
+        'correo' => !is_email($d['correo']),
+        'pedido' => $d['pedido'] === '',
+        'archivo' => $hay_archivo && (
+            $archivo['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($archivo['tmp_name'])
+            || $archivo['size'] > INAP_TP_ARCHIVO_MAX || !in_array($ext, INAP_TP_ARCHIVO_TIPOS, true)
+        ),
+    ]));
+    if ($errores) {
+        $devolver(['solicitud' => 'error', 'campos' => implode(',', $errores)]);
+    }
+    set_transient($ip, $veces + 1, 10 * MINUTE_IN_SECONDS);
+
+    $persona = trim("{$d['nombre']} {$d['apellidos']}") ?: $d['correo'];
+    $para = inap_tp_unidad()['correo'];
+    $nombre_archivo = $hay_archivo ? sanitize_file_name((string) $archivo['name']) : '';
+    $id = wp_insert_post([
+        'post_type' => INAP_SOLICITUD,
+        'post_status' => 'private',
+        'post_title' => $persona,
+        'post_content' => $d['pedido'],
+    ]);
+    foreach ($d as $k => $v) {
+        $k !== 'pedido' && update_post_meta($id, "_inap_{$k}", $v);
+    }
+    update_post_meta($id, '_inap_archivo', $nombre_archivo);
+    update_post_meta($id, '_inap_destinatario', $para);
+
+    // El adjunto sale con su nombre original desde una carpeta temporal que se borra al enviar.
+    $adjuntos = [];
+    $carpeta = '';
+    if ($hay_archivo) {
+        $carpeta = trailingslashit(get_temp_dir()) . 'inap-solicitud-' . wp_generate_password(12, false);
+        if (wp_mkdir_p($carpeta) && move_uploaded_file($archivo['tmp_name'], "{$carpeta}/{$nombre_archivo}")) {
+            $adjuntos[] = "{$carpeta}/{$nombre_archivo}";
+        }
+    }
+
+    $lineas = [];
+    foreach (INAP_TP_CAMPOS as $k => $etiqueta) {
+        $lineas[] = "{$etiqueta}: " . ($d[$k] !== '' ? $d[$k] : '—');
+    }
+    $lineas[] = 'Archivo de apoyo: ' . ($nombre_archivo !== '' ? "{$nombre_archivo} (adjunto)" : '—');
+    $recibida = wp_date('j \d\e F \d\e Y, H:i');
+    $cuerpo = implode("\n", $lineas) . "\n\nInformación que pide:\n{$d['pedido']}\n\n—\nSolicitud recibida el {$recibida} desde el formulario de "
+        . inap_tp_url() . "\nTambién está guardada en el administrador del sitio: Transparencia › Solicitudes.";
+    $enviado = wp_mail($para, "[Solicitud de información INAP] {$persona}", $cuerpo, ["Reply-To: {$d['correo']}"], $adjuntos);
+    update_post_meta($id, '_inap_enviado', $enviado ? '1' : '0');
+
+    foreach ($adjuntos as $f) {
+        wp_delete_file($f);
+    }
+    $carpeta !== '' && is_dir($carpeta) && @rmdir($carpeta);
+
+    $volver(['solicitud' => 'enviada']);
 }

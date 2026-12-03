@@ -265,3 +265,35 @@ add_action('admin_menu', function () {
         }
     }
 }, 999);
+
+/*
+  Cuando cambia un texto predeterminado (por ejemplo, un dato que INAP confirmó), los sitios que ya
+  guardaron la página de ajustes conservan el texto viejo. Aquí se borra ese valor guardado solo si
+  nadie lo cambió, para que salga el nuevo predeterminado. Corre con inap_semilla().
+*/
+function inap_ajustes_actualizar_defectos(): void
+{
+    $viejos = [
+        'inap_contacto' => [
+            'horario' => 'Lunes a viernes, de 8:00 a 16:30',
+            'destinatario' => 'informacion@inap.gob.gt',
+        ],
+        'inap_transparencia' => [
+            'presupuestaria_descripcion' => 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón.',
+            'rendicion_descripcion' => 'Informes cada cuatro meses sobre cómo INAP usa su presupuesto y qué resultados obtiene.',
+        ],
+    ];
+    foreach ($viejos as $opcion => $claves) {
+        $guardado = get_option($opcion);
+        if (!is_array($guardado)) {
+            continue;
+        }
+        $antes = $guardado;
+        foreach ($claves as $clave => $viejo) {
+            if (($guardado[$clave] ?? null) === $viejo) {
+                unset($guardado[$clave]);
+            }
+        }
+        $guardado !== $antes && update_option($opcion, $guardado);
+    }
+}

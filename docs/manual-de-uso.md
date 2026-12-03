@@ -53,6 +53,7 @@ Cada parte tiene un número (por ejemplo **2.3**) para encontrarla rápido y par
    - 6.7 [Lo que se calcula solo](#67-lo-que-se-calcula-solo)
    - 6.8 [Al empezar un año nuevo](#68-al-empezar-un-año-nuevo)
 7. [Transparencia: textos y ajustes](#7-transparencia-textos-y-ajustes)
+   - 7.1 [Solicitudes de información recibidas](#71-solicitudes-de-información-recibidas)
 8. [Menús: barra, mega menús, pie y redes](#8-menús-barra-mega-menús-pie-y-redes)
    - 8.1 [Los menús](#81-los-menús)
    - 8.2 [Agregar un enlace](#82-agregar-un-enlace)
@@ -88,6 +89,7 @@ Cada parte tiene un número (por ejemplo **2.3**) para encontrarla rápido y par
 | Ocultar una sección del inicio | [2.7](#27-ocultar-o-volver-a-mostrar-una-sección-o-tarjeta) |
 | Publicar el mes en Transparencia | [5](#5-transparencia-publicar-cada-mes) |
 | Cambiar el año de Transparencia | [6.8](#68-al-empezar-un-año-nuevo) |
+| Leer las solicitudes de información pública | [7.1](#71-solicitudes-de-información-recibidas) |
 | Agregar un enlace a un menú | [8.2](#82-agregar-un-enlace) |
 | Cambiar el teléfono, el correo o la dirección | [9](#9-ajustes--inap-contacto-y-enlaces) |
 | Poner o quitar la franja amarilla de aviso | [9](#9-ajustes--inap-contacto-y-enlaces) |
@@ -431,7 +433,7 @@ Las **pestañas** y **Compartir** se cambian en **Noticias › Página de notici
 
 ## 5. Transparencia: publicar cada mes
 
-Es la tarea más frecuente. Los documentos **no se suben a WordPress**: se quedan en el OneDrive de la Unidad de Información Pública. En el sitio, cada mes es una fila que abre la carpeta de ese mes.
+Es la tarea más frecuente. Los documentos **no se suben a WordPress**: se quedan en el OneDrive de la Unidad de Información Pública. En el sitio, cada mes es una fila que abre la carpeta de ese mes. Lo hace la analista de información pública de la Unidad, que también valida los documentos antes de publicarlos.
 
 ### 5.1 Copiar el enlace de la carpeta en OneDrive
 
@@ -549,13 +551,28 @@ En **Transparencia › Textos y ajustes** están todos los textos de las página
 | Sección | Campos |
 | --- | --- |
 | **Año y enlaces** | Año que se muestra · Años anteriores · PDF de la Ley de Acceso a la Información Pública · Páginas de Transparencia presupuestaria y de Rendición de cuentas (mientras estén vacías, esas tarjetas no llevan a ningún lado) |
-| **Unidad de Información Pública** | Correo, teléfono, dirección y **días hábiles para responder**. Con los días se arman «Respuesta en 10 días hábiles» y «Respuesta en un máximo de 10 días hábiles». |
-| **Inicio de Transparencia** | Título, introducción, los dos primeros datos («Consulta gratuita», «Sin registrarte»), recuadro de la ley, texto y línea inferior de cada tarjeta, introducción del formulario |
+| **Unidad de Información Pública** | Correo (también recibe las solicitudes del formulario, [7.1](#71-solicitudes-de-información-recibidas)), teléfono, dirección y **días hábiles para responder**. Con los días se arman «Respuesta en 10 días hábiles» y «Respuesta en un máximo de 10 días hábiles». |
+| **Inicio de Transparencia** | Título, introducción, los dos primeros datos («Consulta gratuita», «Sin registrarte»), recuadro de la ley, texto y línea inferior de cada tarjeta, introducción del formulario y aviso que ve la persona al enviar (después sale el plazo de respuesta) |
 | **Información pública de oficio** | Introducción y texto del recuadro «Solicita información pública» |
 
 Pulsa **Guardar cambios** al final de la página.
 
 > La franja de Transparencia del **inicio del sitio** no está aquí: se edita en **Página de inicio › Portada** ([2.2](#22-portada-encabezado-tarjeta-destacada-y-franja-de-transparencia)).
+
+### 7.1 Solicitudes de información recibidas
+
+El formulario **Solicitud de información** del inicio de Transparencia (`/transparencia/#solicitud`) pide el correo y la información que la persona necesita; los demás datos y el archivo de apoyo son opcionales. Cada solicitud enviada:
+
+1. Se guarda en **Transparencia › Solicitudes**, con los datos de la persona, lo que pide y la fecha y hora en que se recibió. Ábrela para leerla completa.
+2. Se envía por correo al **Correo** de la Unidad de Información Pública (en **Textos y ajustes**), con el archivo de apoyo adjunto si la persona lo agregó. Al pulsar **Responder** en tu correo, la respuesta va directo a la persona.
+
+El **plazo de respuesta** cuenta desde la fecha de **Recibida** que sale en la lista.
+
+La columna **Aviso por correo** dice si el correo salió. Si dice **No se pudo enviar**, la solicitud igual está guardada: atiéndela desde ahí y avisa a quien administra el servidor, porque el sitio no está enviando correos. El archivo de apoyo **no se guarda en el sitio** (puede traer datos personales): si el correo no salió, pídeselo a la persona.
+
+Las solicitudes no se pueden crear ni editar desde el administrador. Cuando ya no las necesites en el sitio, envíalas a la **Papelera**.
+
+> El formulario acepta archivos PDF, Word, Excel o imagen (JPG, PNG) de hasta 10 MB, descarta los envíos de robots y acepta hasta 5 solicitudes cada 10 minutos desde la misma conexión.
 
 ---
 
@@ -797,13 +814,12 @@ Al instalar el tema, el sitio trae el contenido de los diseños para que se vea 
 | Textos, cursos, servicios y tarjetas del inicio | **Página de inicio** | Son los del diseño. Revisa cada pantalla ([2](#2-página-de-inicio)). |
 | Fotos de los cursos | **Página de inicio › Cursos destacados** | Mientras no elijas otra, se usa la foto de ejemplo ([2.8](#28-fotos-e-íconos)). |
 | Filas de los 29 numerales | **Transparencia › Numerales** | Fechas inventadas y enlaces vacíos ([5](#5-transparencia-publicar-cada-mes)). |
-| Horario de atención y temas del formulario de contacto | **Contacto › Página de contacto** | El horario «Lunes a viernes, de 8:00 a 16:30» y los 5 temas son provisionales. Confírmalos ([9.3](#93-página-de-contacto-y-mensajes)). |
+| Temas del formulario de contacto | **Contacto › Página de contacto** | Los 5 temas son provisionales. Confírmalos ([9.3](#93-página-de-contacto-y-mensajes)). |
 
 Para seleccionar varias noticias o eventos a la vez: marca sus casillas en la lista, elige **Mover a la papelera** en **Acciones en lote** y pulsa **Aplicar**.
 
 ### Lo que todavía no está listo
 
-- **Formulario «Solicitud de información»:** revisa que los datos estén completos, pero **todavía no envía ni guarda la solicitud**. Falta acordar con la Unidad de Información Pública cómo se reciben (correo o sistema propio). Mientras tanto, el inicio de Transparencia muestra el correo de la Unidad.
 - **Multimedia:** la sección aún no existe; su pestaña en Noticias está oculta mientras su dirección esté vacía ([3.7](#37-textos-de-la-página-noticias)).
 - **Páginas de Transparencia presupuestaria y Rendición de cuentas:** aún no están diseñadas. Sus tarjetas llevan a la dirección que se ponga en Textos y ajustes.
 - **Demás secciones del sitio** (Formación, Fortalecimiento, Recursos, Institución, Preguntas frecuentes y Nuestras delegaciones): se agregarán al tema más adelante. Mientras tanto, sus enlaces en el inicio y en los menús llevan a `#`.

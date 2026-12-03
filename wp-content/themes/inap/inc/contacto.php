@@ -210,7 +210,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                     ['intro', 'Descripción', 'textarea', 'Escríbenos si tienes dudas sobre cursos, servicios para tu institución o cualquier otro tema. Te respondemos al correo que indiques.', ''],
                     ['dato1', 'Dato 1', 'text', 'Respuesta por correo', 'Los datos salen con un ✓ debajo de la descripción. Vacío = no sale.'],
                     ['dato2', 'Dato 2', 'text', 'Sin registrarte', ''],
-                    ['horario', 'Horario de atención', 'text', 'Lunes a viernes, de 8:00 a 16:30', 'Sale con un reloj, debajo de la descripción y en «Datos de contacto». Vacío = no sale.'],
+                    ['horario', 'Horario de atención', 'text', 'Lunes a viernes, de 7:30 a 15:30', 'Sale con un reloj, debajo de la descripción y en «Datos de contacto». Vacío = no sale.'],
                 ],
             ],
             'Tarjeta «¿Buscas información pública?»' => [
@@ -245,7 +245,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                     ['form_titulo', 'Título', 'text', 'Envíanos un mensaje', ''],
                     ['form_intro', 'Texto', 'textarea', 'Completa el formulario y te responderemos al correo que indiques.', ''],
                     ['temas', 'Temas', 'textarea', "Cursos e inscripciones\nConstancias y certificados\nAula virtual\nServicios para instituciones\nOtro tema", 'Uno por renglón, en el orden de la lista. Para que un tema llegue a otro buzón, escríbelo así: «Aula virtual | aula@inap.gob.gt».'],
-                    ['destinatario', 'Correo que recibe los mensajes', 'email', 'informacion@inap.gob.gt', 'Para los temas sin correo propio. Cada mensaje también se guarda en Contacto › Mensajes.'],
+                    ['destinatario', 'Correo que recibe los mensajes', 'email', 'transparencia@inap.gob.gt', 'Para los temas sin correo propio. Cada mensaje también se guarda en Contacto › Mensajes.'],
                     ['gracias', 'Aviso al enviar', 'textarea', 'Recibimos tu mensaje. Te responderemos al correo que indicaste.', ''],
                 ],
             ],

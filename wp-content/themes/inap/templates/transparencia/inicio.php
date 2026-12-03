@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
 $estado = sanitize_key($_GET['solicitud'] ?? '');
 $campos_error = $estado === 'error' ? explode(',', sanitize_text_field(wp_unslash($_GET['campos'] ?? ''))) : [];
 $err = fn (string $campo) => in_array($campo, $campos_error, true);
-$previo = $estado === 'error' ? inap_tp_solicitud_previa() : [];
+$previo = in_array($estado, ['error', 'expirada', 'limite'], true) ? inap_tp_solicitud_previa() : [];
 
 $t = 'inap_tp_texto';
 $unidad = inap_tp_unidad();
@@ -86,17 +86,23 @@ inap_back_link('Inicio', home_url('/'));
           <p class="text-lg leading-7 text-neutral-text"><?php echo esc_html($t('solicitud_intro')); ?></p>
         </div>
 
-        <?php if ($estado === 'prueba') : ?>
-          <div role="status" class="alert alert-soft alert-info"><?php echo inap_icon('info'); ?><span>Entorno de prueba: los datos son válidos, pero la solicitud no se envió. Falta definir con la Unidad de Información Pública cómo se reciben.</span></div>
+        <?php if ($estado === 'enviada') : ?>
+          <div role="status" class="alert alert-soft alert-success"><?php echo inap_icon('circle-check'); ?><span><?php echo esc_html($t('solicitud_gracias') . ' ' . $unidad['plazo'] . '.'); ?></span></div>
         <?php elseif ($estado === 'error') : ?>
           <div role="alert" class="alert alert-soft alert-error"><?php echo inap_icon('circle-x'); ?><span>Revisa los campos marcados para enviar la solicitud.<?php echo !empty($previo['archivo']) ? ' Vuelve a elegir el archivo de apoyo.' : ''; ?></span></div>
         <?php elseif ($estado === 'expirada') : ?>
-          <div role="alert" class="alert alert-soft alert-warning"><?php echo inap_icon('triangle-alert'); ?><span>La página estuvo abierta mucho tiempo. Vuelve a enviar la solicitud.</span></div>
+          <div role="alert" class="alert alert-soft alert-warning"><?php echo inap_icon('triangle-alert'); ?><span>La página estuvo abierta mucho tiempo. Vuelve a enviar la solicitud.<?php echo !empty($previo['archivo']) ? ' Vuelve a elegir el archivo de apoyo.' : ''; ?></span></div>
+        <?php elseif ($estado === 'limite') : ?>
+          <div role="alert" class="alert alert-soft alert-warning"><?php echo inap_icon('triangle-alert'); ?><span>Recibimos varias solicitudes seguidas desde tu conexión. Espera unos minutos y vuelve a intentarlo, o escribe a <a href="mailto:<?php echo esc_attr($unidad['correo']); ?>" class="rounded-sm underline <?php echo INAP_FOCUS; ?>"><?php echo esc_html($unidad['correo']); ?></a>.<?php echo !empty($previo['archivo']) ? ' Vuelve a elegir el archivo de apoyo.' : ''; ?></span></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" enctype="multipart/form-data" class="flex flex-col gap-7 lg:gap-8" novalidate>
           <input type="hidden" name="action" value="inap_solicitud" />
           <?php wp_nonce_field('inap_solicitud', '_inap'); ?>
+          <div class="hidden" aria-hidden="true">
+            <label for="sitio_web">No llenes este campo</label>
+            <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+          </div>
           <fieldset class="flex flex-col gap-5">
             <legend class="mb-5 text-xl font-semibold text-base-content">Tus datos</legend>
             <div class="flex flex-col gap-5 lg:flex-row lg:gap-6">
@@ -118,11 +124,14 @@ inap_back_link('Inicio', home_url('/'));
             <div class="flex flex-col gap-2">
               <span id="archivo-etiqueta" class="text-sm font-semibold text-base-content">Archivo de apoyo (opcional)</span>
               <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
-                <input id="archivo" name="archivo" type="file" class="peer sr-only" aria-labelledby="archivo-etiqueta" aria-describedby="archivo-nombre archivo-ayuda" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" data-max="10485760" />
+                <input id="archivo" name="archivo" type="file" class="peer sr-only" aria-labelledby="archivo-etiqueta" aria-describedby="archivo-nombre archivo-ayuda<?php echo $err('archivo') ? ' archivo-error' : ''; ?>"<?php echo $err('archivo') ? ' aria-invalid="true"' : ''; ?> accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" data-max="10485760" />
                 <label for="archivo" class="btn btn-outline btn-primary w-full peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-text lg:w-auto">Elegir archivo</label>
                 <span id="archivo-nombre" class="text-sm text-base-content/60" aria-live="polite">Ningún archivo seleccionado</span>
               </div>
-              <p id="archivo-ayuda" class="text-sm text-base-content/60">Tamaño máximo: 10 MB.</p>
+              <p id="archivo-ayuda" class="text-sm text-base-content/60">PDF, Word, Excel o imagen (JPG, PNG). Tamaño máximo: 10 MB.</p>
+              <?php if ($err('archivo')) : ?>
+                <p id="archivo-error" class="flex items-start gap-1.5 text-sm font-medium text-error-text"><?php echo inap_icon('circle-alert', 16, 'mt-0.5 shrink-0'); ?><span>Elige un archivo PDF, Word, Excel o imagen de hasta 10 MB, o envía la solicitud sin archivo.</span></p>
+              <?php endif; ?>
             </div>
           </fieldset>
           <button type="submit" class="btn btn-primary w-full lg:w-auto lg:self-start">Enviar solicitud</button>

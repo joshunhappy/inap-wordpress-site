@@ -82,8 +82,9 @@
     const listaId = `${p}-sugerencias`;
 
     // Envoltura para colocar la lista bajo el campo (en el menú de celular va en el flujo, sin marco).
+    // z-20: sobre el contenido y el breadcrumb (z-10), bajo las cabeceras (z-30 celular, z-40 escritorio) y sus mega menús.
     const caja = document.createElement('div');
-    caja.className = enMenu ? 'flex flex-col gap-2' : 'relative z-50';
+    caja.className = enMenu ? 'flex flex-col gap-2' : 'relative z-20';
     form.before(caja);
     caja.append(form);
 
