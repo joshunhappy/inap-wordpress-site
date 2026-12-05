@@ -222,7 +222,8 @@ add_action('admin_menu', function () {
         'inap_inicio_recursos' => 'Recursos',
     ];
     foreach ($paginas as $slug => $titulo) {
-        add_submenu_page('inap_inicio_portada', "Página de inicio: {$titulo}", $titulo, INAP_CAP, $slug, fn () => inap_ajustes_pagina($slug));
+        // La primera repite el slug del menú: sin función propia, o WordPress pinta la pantalla dos veces.
+        add_submenu_page('inap_inicio_portada', "Página de inicio: {$titulo}", $titulo, INAP_CAP, $slug, $slug === 'inap_inicio_portada' ? '' : fn () => inap_ajustes_pagina($slug));
     }
 });
 

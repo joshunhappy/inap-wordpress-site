@@ -45,7 +45,8 @@ Para una demo, escribir el aviso en Ajustes › INAP.
 
 ## Qué se edita en el administrador
 
-Guía paso a paso para quien administra el contenido: [docs/manual-de-uso.md](docs/manual-de-uso.md).
+Guía paso a paso para quien administra el contenido: el **manual de uso**, con capturas, en su propio repositorio
+`inap-wordpress-manual` (sitio en Vercel). En la computadora de desarrollo va junto a este: `../manual-wordpress/`.
 
 Pensado para Comunicación Social con el rol **Editor** (sin plugins):
 
@@ -89,3 +90,11 @@ cada fila abre una carpeta. Las fechas de «Actualizado el…» y los resúmenes
 Pendiente de definir con la Unidad quién pega cada mes los enlaces y quién los valida.
 
 El formulario de solicitud valida los datos pero **no envía ni guarda nada**: falta definir cómo se reciben.
+
+## Manual
+
+Cada cambio del tema que se vea en el administrador o en el sitio lleva su cambio en el repositorio del manual
+(`inap-wordpress-manual`): la parte del manual, las capturas (`npm run capturas`, usa el WordPress local de este repositorio)
+y `npm run build` sin errores. Detalles en el README de ese repositorio.
+
+Ramas (git flow): `main` = lo publicado; `develop` = lo que sigue; cada cambio en `feature/<nombre>` desde `develop`.
