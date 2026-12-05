@@ -95,9 +95,11 @@
     lista.hidden = true;
     lista.className = 'flex flex-col gap-2 bg-base-100 p-2' + (enMenu
       ? ''
-      : ' absolute top-full left-0 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-base-content/10 shadow-xl'
-        // Bajo la barra, 560 px aunque el campo sea más angosto; en el hero, el ancho del campo.
-        + (form.matches('[data-buscador-inicio]') ? ' right-0' : ' w-140 max-w-[calc(100vw-2rem)]'));
+      : ' absolute top-full mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-base-content/10 shadow-xl'
+        // En el hero, el ancho del campo. En los demás, 560 px aunque el campo sea más angosto:
+        // en la cabecera se alinea a la derecha del campo para no salirse de la pantalla entre 1024 y 1280 px.
+        + (form.matches('[data-buscador-inicio]') ? ' left-0 right-0'
+          : ' w-140 max-w-[calc(100vw-2rem)]' + (form.closest('header') ? ' right-0' : ' left-0')));
     const estado = document.createElement('p');
     estado.setAttribute('role', 'status');
     estado.className = 'sr-only';
