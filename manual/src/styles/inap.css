@@ -1,0 +1,38 @@
+/* Colores y tipografía del INAP (manual de marca y sistema de diseño).
+   Primario #215AA8, secundario #002350, acento #00B3E6. Contrastes WCAG 2.1 AA. */
+:root {
+  --sl-font: 'Montserrat Variable', system-ui, sans-serif;
+  --sl-content-width: 56rem;
+}
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  --sl-color-accent-low: #dce8f8;
+  --sl-color-accent: #215aa8;
+  --sl-color-accent-high: #002350;
+}
+:root,
+::backdrop {
+  /* oscuro (predeterminado de Starlight) */
+  --sl-color-accent-low: #0d2a52;
+  --sl-color-accent: #5b9ae8;
+  --sl-color-accent-high: #cfe2fb;
+}
+
+/* Capturas: borde fino y esquinas suaves para separarlas del fondo. */
+.sl-markdown-content img {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.sl-markdown-content p:has(> img) + p > em:only-child {
+  display: block;
+  margin-top: -0.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+/* Tablas del manual: que no se corten en celular. */
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+}

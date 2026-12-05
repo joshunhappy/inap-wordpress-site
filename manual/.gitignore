@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+# Generado por scripts/dividir-manual.mjs desde ../docs/
+src/content/docs/
+src/assets/capturas/
+src/capitulos.json

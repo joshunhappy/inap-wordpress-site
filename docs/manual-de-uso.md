@@ -125,6 +125,9 @@ Entra a la dirección del sitio seguida de `/wp-admin` (por ejemplo `https://ina
 | Los enlaces de la barra superior, los mega menús, el pie o las redes sociales | **Apariencia › Menús** | [8](#8-menús-barra-mega-menús-pie-y-redes) |
 | El teléfono, correo y dirección del pie; los enlaces a la plataforma de cursos y al Aula virtual; la franja de aviso; las búsquedas populares del buscador | **Ajustes › INAP** | [9](#9-ajustes--inap-contacto-y-enlaces) |
 
+![Menú del administrador](capturas/1-2-menu-administrador.png)
+*En naranja, los menús propios del sitio. Los demás son de WordPress.*
+
 ### 1.3 Qué no se edita desde el administrador
 
 - **El diseño:** colores, tipografía, tamaños y el orden de las secciones. Siguen el sistema de diseño del INAP y cumplen las normas de accesibilidad (WCAG 2.1 AA). Si hace falta un cambio de diseño, se pide al diseñador.
@@ -174,6 +177,9 @@ En el menú de la izquierda, **Página de inicio** tiene una pantalla por cada p
 
 En celular el inicio tiene las mismas secciones, una debajo de otra. La única diferencia de orden: la franja de Transparencia pasa al final, antes del pie.
 
+![Inicio del sitio en computadora](capturas/2-1-inicio-sitio.png)
+*El inicio en computadora: encabezado, tarjeta destacada y franja de Transparencia.*
+
 ### 2.2 Portada: encabezado, tarjeta destacada y franja de Transparencia
 
 **Página de inicio › Portada** tiene tres grupos de campos.
@@ -191,6 +197,12 @@ En celular el inicio tiene las mismas secciones, una debajo de otra. La única d
 **Tarjeta destacada.** El recuadro a la derecha del título (abajo en celular). Úsalo para una sola cosa importante: un informe, una convocatoria, un anuncio. Tiene **Mostrar**, **Etiqueta** (la pastilla azul de arriba), **Título**, **Texto** y un enlace (**texto** y **dirección**). Si el enlace es un PDF, súbelo a **Medios**, copia su dirección y pégala en **Enlace: dirección**.
 
 **Franja de Transparencia.** El recuadro gris con la balanza. Tiene **Mostrar**, título, texto y dos botones (**Primer botón** y **Segundo botón**, con texto y enlace cada uno). Sus enlaces ya llevan a las páginas de Transparencia; normalmente no hay que cambiarlos.
+
+![Página de inicio › Portada, grupo Encabezado](capturas/2-2-portada-encabezado.png)
+*Página de inicio › Portada: el grupo Encabezado.*
+
+![Página de inicio › Portada, grupo Tarjeta destacada](capturas/2-2-portada-tarjeta.png)
+*La tarjeta destacada, con su casilla Mostrar.*
 
 ### 2.3 Cursos destacados
 
@@ -212,6 +224,9 @@ Los cursos **se publican en la plataforma de cursos**, no en WordPress. En **Pá
 
 Para cambiar el orden, intercambia los datos entre Curso 1, 2, 3 y 4. En celular, las tarjetas se deslizan con el dedo hacia los lados.
 
+![Página de inicio › Cursos destacados](capturas/2-3-cursos-destacados.png)
+*Página de inicio › Cursos destacados.*
+
 ### 2.4 Noticias y eventos del inicio
 
 El inicio arma estas dos secciones solo:
@@ -221,6 +236,9 @@ El inicio arma estas dos secciones solo:
 
 En **Página de inicio › Noticias y eventos** solo se editan el título, la descripción y el enlace «Ver todas las noticias» de Noticias; y el título, el enlace «Ver calendario de eventos» y el **Texto cuando no hay eventos** de Eventos.
 
+![Página de inicio › Noticias y eventos](capturas/2-4-noticias-y-eventos.png)
+*Página de inicio › Noticias y eventos.*
+
 ### 2.5 Fortalecimiento
 
 La banda azul oscuro para instituciones. En **Página de inicio › Fortalecimiento**:
@@ -228,9 +246,15 @@ La banda azul oscuro para instituciones. En **Página de inicio › Fortalecimie
 - **Texto y botones:** título, texto, el botón celeste y el enlace blanco de al lado (texto y dirección de cada uno).
 - **Servicio 1 a Servicio 3:** los recuadros de la derecha. Cada uno tiene **Mostrar**, **Ícono** (ver [2.8](#28-fotos-e-íconos)), **Título** y **Texto**.
 
+![Página de inicio › Fortalecimiento](capturas/2-5-fortalecimiento.png)
+*Página de inicio › Fortalecimiento.*
+
 ### 2.6 Recursos
 
 En **Página de inicio › Recursos**: título y descripción de la sección, y **Tarjeta 1 a Tarjeta 3**. Cada tarjeta tiene **Mostrar**, **Ícono**, **Título**, **Texto**, **Línea inferior** (por ejemplo la edición, «Sitio externo» o «3 documentos») y **Enlace**. Toda la tarjeta es el enlace.
+
+![Página de inicio › Recursos](capturas/2-6-recursos.png)
+*Página de inicio › Recursos.*
 
 ### 2.7 Ocultar o volver a mostrar una sección o tarjeta
 
@@ -286,6 +310,9 @@ Las noticias se escriben en **Noticias** (es la sección «Entradas» de WordPre
 
 La fecha que se muestra es la de publicación. Para cambiarla (por ejemplo, para una noticia de la semana pasada), edítala en el panel derecho antes de publicar.
 
+![Editor de una noticia con el panel derecho abierto](capturas/3-1-editor-noticia.png)
+*El editor de noticias. A la derecha: foto, extracto, fecha y temas.*
+
 ### 3.2 Foto de la noticia
 
 En el panel derecho, **Foto de la noticia › Elegir foto**. Sube o elige una foto horizontal de al menos 800 × 450 px.
@@ -295,6 +322,9 @@ Al elegirla, llena el **Texto alternativo**: una frase que describa lo que se ve
 ### 3.3 Temas
 
 El tema se ve junto a la fecha («12 nov. 2026 · Formación») y como etiqueta en la página de la noticia. En la página Noticias, el filtro **Tema** lista los temas que tienen al menos una noticia publicada. Usa los mismos de siempre para que el sitio se vea ordenado: **Formación**, **Fortalecimiento**, **Recursos**, **Eventos**, **Multimedia**, **Institucional**. Se crean y cambian en **Noticias › Temas**. Usa uno solo por noticia; si marcas varios, se muestra el primero.
+
+![Noticias › Temas](capturas/3-3-temas.png)
+*Noticias › Temas.*
 
 ### 3.4 Elegir la noticia principal del inicio
 
@@ -322,6 +352,9 @@ La página **Noticias** (`/noticias/`) se arma sola con las noticias publicadas;
 
 Los visitantes pueden filtrar por **Tema**, **Año** o buscar palabras y pulsar **Filtrar**. Con un filtro puesto, Destacadas se oculta y la lista incluye todas las noticias que coinciden; **Quitar filtros** vuelve a la página completa. El filtro también se puede enlazar: `/noticias/?tema=formacion` muestra solo las de Formación (la última parte es el **slug** del tema, en **Noticias › Temas**).
 
+![Página Noticias del sitio](capturas/3-6-noticias-sitio.png)
+*La página Noticias: pestañas, Destacadas y la lista con filtros.*
+
 ### 3.7 Textos de la página Noticias
 
 En **Noticias › Página de noticias**:
@@ -336,6 +369,9 @@ En **Noticias › Página de noticias**:
 
 Pulsa **Guardar cambios** y revisa con **Ver en el sitio**.
 
+![Noticias › Página de noticias](capturas/3-7-pagina-de-noticias.png)
+*Noticias › Página de noticias.*
+
 ### 3.8 La página de cada noticia
 
 Cada noticia tiene su página, en una columna de lectura. De arriba abajo: tema y fecha, titular, extracto, foto con su pie, el cuerpo, los enlaces para compartir y los enlaces a la noticia anterior y siguiente.
@@ -344,6 +380,9 @@ Cada noticia tiene su página, en una columna de lectura. De arriba abajo: tema 
 - **Cita destacada:** usa el bloque **Cita** del editor; escribe el nombre y cargo de la persona en la línea de abajo. Sale con una raya celeste a la izquierda.
 - **Compartir:** Facebook, LinkedIn, X y «Copiar enlace». En **Noticias › Página de noticias › Cada noticia** se cambia el texto «Compartir:» o se ocultan con la casilla **Mostrar «Compartir»**. Vale también para la página de cada evento.
 - **Anterior y siguiente:** salen solas por fecha de publicación. Sus textos («Noticia anterior», «Noticia siguiente») se cambian en la misma sección.
+
+![Página de una noticia](capturas/3-8-noticia-sitio.png)
+*La página de una noticia.*
 
 ---
 
@@ -376,6 +415,12 @@ Los eventos se escriben en **Eventos**. Salen en el inicio ([2.4](#24-noticias-y
 
 Los campos opcionales vacíos no se muestran: si no hay costo, no sale la línea «Costo».
 
+![Editor de un evento](capturas/4-1-editor-evento.png)
+*El editor de eventos. En naranja, Tipos de evento y Foto del evento.*
+
+![Recuadro Datos del evento](capturas/4-1-datos-del-evento.png)
+*El recuadro Datos del evento, debajo del editor.*
+
 ### 4.2 Qué eventos se muestran
 
 - El inicio muestra los **3 eventos más cercanos desde hoy**. La página Eventos muestra todos los próximos y, debajo, los pasados.
@@ -405,6 +450,9 @@ Igual que las noticias ([3.5](#35-cambiar-o-quitar-una-noticia)): abre el evento
   - **Agregar al calendario:** descarga el evento (archivo `.ics`) para Google Calendar, Outlook o el calendario del celular, con fecha, hora, lugar y enlace.
 - La foto con su pie, el cuerpo, **Compartir** (el mismo de las noticias, [3.8](#38-la-página-de-cada-noticia)) y **Otros próximos eventos**: los 3 siguientes y «Ver todos los eventos».
 
+![Página Eventos del sitio](capturas/4-4-eventos-sitio.png)
+*La página Eventos: próximos eventos por mes.*
+
 ### 4.5 Tipos de evento
 
 En **Eventos › Tipos** están los tipos: Foro, Conversatorio, Taller, Graduación, Presentación, Webinar, Lanzamiento, Encuentro y Transmisión (los del diseño).
@@ -414,6 +462,9 @@ En **Eventos › Tipos** están los tipos: Foro, Conversatorio, Taller, Graduaci
 - **Borrar un tipo** no borra sus eventos: se quedan sin tipo.
 - El filtro de la página Eventos solo lista los tipos que tienen al menos un evento publicado.
 - Marca **un solo tipo** por evento; si marcas varios, se usa el primero en orden alfabético.
+
+![Eventos › Tipos](capturas/4-5-tipos-de-evento.png)
+*Eventos › Tipos.*
 
 ### 4.6 Textos de la página Eventos
 
@@ -428,6 +479,9 @@ En **Eventos › Página de eventos**:
 | **Cada evento** | Los botones «Inscribirme» y «Agregar al calendario», el aviso de un evento que ya pasó, y «Otros próximos eventos» (título, enlace y su casilla **Mostrar**). |
 
 Las **pestañas** y **Compartir** se cambian en **Noticias › Página de noticias**, porque son los mismos en las dos páginas. Pulsa **Guardar cambios** y revisa con **Ver en el sitio**.
+
+![Eventos › Página de eventos](capturas/4-6-pagina-de-eventos.png)
+*Eventos › Página de eventos.*
 
 ---
 
@@ -463,15 +517,27 @@ Es la tarea más frecuente. Los documentos **no se suben a WordPress**: se queda
 
 Listo. En la página pública, el mes aparece con su botón **Abrir**, y las fechas de «Actualizado el…» se calculan solas (ver [6.7](#67-lo-que-se-calcula-solo)).
 
+![Numeral 8 en el administrador con la lista de meses](capturas/5-2-numeral-lista.png)
+*Un numeral con su lista. En naranja, la fila del mes.*
+
+![Numeral 8 en el sitio](capturas/5-2-numeral-sitio.png)
+*El mismo numeral en el sitio: cada mes con su botón Abrir.*
+
 ### 5.3 Si el numeral tiene apartados
 
 Algunos numerales, como el **4. Personal y remuneraciones**, tienen varios apartados (dietas, nómina, contratos, viáticos…), cada uno con su propia lista. Repite el paso [5.2](#52-pegarlo-en-el-numeral) en la lista de **cada apartado**: cada uno tiene sus botones «Agregar fila arriba» y «Agregar fila abajo».
+
+![Numeral 4 con varios apartados](capturas/5-3-numeral-apartados.png)
+*El numeral 4: cada apartado tiene su propia lista.*
 
 ---
 
 ## 6. Transparencia: numerales en detalle
 
 En **Transparencia › Numerales** están los 29 numerales del artículo 10 de la Ley de Acceso a la Información Pública, ordenados por número. La columna **En la página** muestra lo que el público ve en la lista (por ejemplo «Actualizado el 5 nov. 2026»).
+
+![Transparencia › Numerales](capturas/6-numerales.png)
+*Transparencia › Numerales, con la columna En la página.*
 
 ### 6.1 Campos de un numeral
 
@@ -482,6 +548,9 @@ En **Transparencia › Numerales** están los 29 numerales del artículo 10 de l
 | **Qué publica INAP en este numeral** | Un recuadro gris arriba de la lista. Explica en una o dos oraciones qué documentos hay. Si se deja vacío, el recuadro no aparece. |
 | **Cómo se muestra** | Elige una de las cuatro formas ([6.2](#62-las-cuatro-formas-de-mostrar-un-numeral)). Solo se ve la parte que corresponde. |
 
+![Campos de un numeral](capturas/6-1-campos-del-numeral.png)
+*Número, Qué publica INAP y Cómo se muestra.*
+
 ### 6.2 Las cuatro formas de mostrar un numeral
 
 | Opción | Cuándo usarla | Ejemplo |
@@ -490,6 +559,12 @@ En **Transparencia › Numerales** están los 29 numerales del artículo 10 de l
 | **Varios apartados, cada uno con su lista** | El numeral se divide en temas, cada uno con sus meses. | Numeral 4 |
 | **Sin información este año (aviso)** | INAP no tiene nada que publicar en ese numeral durante el año. Muestra un aviso con título y texto. | Numeral 21 (fideicomisos) |
 | **Todavía sin documentos** | Aún no se ha cargado nada. La página dice «Este numeral aún no tiene documentos publicados en 2026». | — |
+
+![Numeral con apartados en el sitio](capturas/6-2-numeral-apartados-sitio.png)
+*Varios apartados (numeral 4).*
+
+![Numeral sin información este año](capturas/6-2-numeral-aviso-sitio.png)
+*Sin información este año (numeral 21).*
 
 ### 6.3 Estados de una fila
 
@@ -559,6 +634,9 @@ Pulsa **Guardar cambios** al final de la página.
 
 > La franja de Transparencia del **inicio del sitio** no está aquí: se edita en **Página de inicio › Portada** ([2.2](#22-portada-encabezado-tarjeta-destacada-y-franja-de-transparencia)).
 
+![Transparencia › Textos y ajustes](capturas/7-textos-y-ajustes.png)
+*Transparencia › Textos y ajustes.*
+
 ### 7.1 Solicitudes de información recibidas
 
 El formulario **Solicitud de información** del inicio de Transparencia (`/transparencia/#solicitud`) pide el correo y la información que la persona necesita; los demás datos y el archivo de apoyo son opcionales. Cada solicitud enviada:
@@ -573,6 +651,12 @@ La columna **Aviso por correo** dice si el correo salió. Si dice **No se pudo e
 Las solicitudes no se pueden crear ni editar desde el administrador. Cuando ya no las necesites en el sitio, envíalas a la **Papelera**.
 
 > El formulario acepta archivos PDF, Word, Excel o imagen (JPG, PNG) de hasta 10 MB, descarta los envíos de robots y acepta hasta 5 solicitudes cada 10 minutos desde la misma conexión.
+
+![Lista de solicitudes recibidas](capturas/7-1-solicitudes.png)
+*Transparencia › Solicitudes (datos de muestra).*
+
+![Una solicitud abierta](capturas/7-1-solicitud.png)
+*Una solicitud abierta: solo se lee, no se edita.*
 
 ---
 
@@ -591,6 +675,9 @@ Los enlaces de navegación se editan en **Apariencia › Menús**. Elige cuál e
 | **Enlaces útiles (página 404)** | Los enlaces de la página que sale cuando una dirección no existe ([9.2](#92-la-página-no-encontramos-esta-página-404)) |
 
 > «Aula virtual» no está en los menús: su enlace se cambia en **Ajustes › INAP** ([9](#9-ajustes--inap-contacto-y-enlaces)).
+
+![Apariencia › Menús](capturas/8-1-menus.png)
+*Apariencia › Menús con el Menú principal.*
 
 ### 8.2 Agregar un enlace
 
@@ -622,6 +709,9 @@ Fortalecimiento                         ← 1.er nivel: botón de la barra
 - **3.er nivel:** los enlaces. Un 4.º nivel no se muestra.
 - Recomendado: **3 o 4 columnas por panel** y hasta 9 enlaces por columna, para que quepan en pantalla.
 
+![Mega menú abierto en el sitio](capturas/8-3-mega-menu-sitio.png)
+*El mega menú Formación abierto en el sitio.*
+
 ### 8.4 Descripción y pestaña nueva
 
 Al abrir un enlace con ▾ hay dos campos útiles:
@@ -641,11 +731,17 @@ Al abrir un elemento del **1.er nivel** del menú principal aparece el recuadro 
 | **Tarjeta: título, texto, texto del enlace, dirección del enlace** | Solo para «Tarjeta destacada». Ej.: «Oferta Académica 2026», una oración, «Descargar PDF» y el enlace al PDF. |
 | **Tarjeta: ícono** | El nombre de un ícono de [lucide.dev](https://lucide.dev/icons/), en minúsculas y con guiones (ej. `file-text`, `building-2`, `book-open`). Si se deja vacío, usa `file-text`. |
 
+![Campos del mega menú en un elemento del menú](capturas/8-5-campos-mega-menu.png)
+*Un elemento del Menú principal abierto, con sus campos de Mega menú.*
+
 ### 8.6 Pie de página y redes
 
 - **Pie de página:** el 1.er nivel son los títulos de columna (INAP, Ayuda, Más) y el 2.º nivel sus enlaces. Recomendado: 3 columnas de hasta 5 enlaces.
 - **Redes sociales:** un enlace por red, con el nombre de la red como texto (Facebook, LinkedIn…). Se muestran como texto, no como íconos.
 - El teléfono, correo y dirección del pie se cambian en **Ajustes › INAP**. El año del aviso de derechos se actualiza solo.
+
+![Pie de página del sitio](capturas/8-6-pie-sitio.png)
+*El pie de página.*
 
 ---
 
@@ -667,6 +763,12 @@ En **Ajustes › INAP**:
 | **Página no encontrada (404)** | Los textos de la página que sale cuando una dirección no existe ([9.2](#92-la-página-no-encontramos-esta-página-404)). |
 
 Los datos de la **Unidad de Información Pública** son distintos y se cambian en Transparencia › Textos y ajustes ([7](#7-transparencia-textos-y-ajustes)).
+
+![Ajustes › INAP, Contacto general](capturas/9-contacto-general.png)
+*Ajustes › INAP: Contacto general.*
+
+![Ajustes › INAP, Aviso del sitio](capturas/9-aviso-del-sitio.png)
+*Ajustes › INAP: Aviso del sitio (la franja amarilla).*
 
 ### 9.1 El buscador del sitio
 
@@ -690,6 +792,12 @@ Al tocar el buscador (en la barra, en el inicio o en el menú de celular) se abr
 
 No importan las mayúsculas ni los acentos: «etica» encuentra «Ética». Para que una noticia aparezca, su **título** debe tener las palabras que la gente busca.
 
+![Buscador con sugerencias abiertas](capturas/9-1-buscador-sitio.png)
+*El buscador al hacer clic: búsquedas populares, secciones y el enlace a cursos.*
+
+![Ajustes › INAP, Buscador del sitio](capturas/9-1-buscador-ajustes.png)
+*Ajustes › INAP: Buscador del sitio.*
+
 ### 9.2 La página «No encontramos esta página» (404)
 
 Sale cuando alguien abre una dirección que no existe (un enlace viejo, una dirección mal escrita o una noticia borrada). Tiene un buscador y una lista de enlaces útiles. Para verla, abre cualquier dirección inventada, por ejemplo `/prueba-404/`.
@@ -705,6 +813,12 @@ Sale cuando alguien abre una dirección que no existe (un enlace viejo, una dire
 | **Título de los enlaces** | «Enlaces útiles» |
 
 **Enlaces:** en **Apariencia › Menús**, menú **Enlaces útiles (página 404)** (se agregan y ordenan como en [8.2](#82-agregar-un-enlace)). Salen en dos columnas en computadora, leyendo de izquierda a derecha, y en una columna en celular. Solo se usa el 1.er nivel. Recomendado: 4 a 8 enlaces a las secciones más visitadas. Si el menú queda vacío, la sección no aparece.
+
+![Página 404 del sitio](capturas/9-2-404-sitio.png)
+*La página «No encontramos esta página».*
+
+![Ajustes › INAP, Página no encontrada](capturas/9-2-404-ajustes.png)
+*Ajustes › INAP: Página no encontrada (404).*
 
 ### 9.3 Página de contacto y mensajes
 
@@ -742,6 +856,15 @@ Los temas sin correo llegan al **Correo que recibe los mensajes**.
 
 > Protección contra envíos automáticos: el formulario descarta los mensajes de robots y acepta hasta 5 mensajes cada 10 minutos desde la misma conexión.
 
+![Página Contacto del sitio](capturas/9-3-contacto-sitio.png)
+*La página Contacto.*
+
+![Contacto › Página de contacto](capturas/9-3-pagina-de-contacto.png)
+*Contacto › Página de contacto.*
+
+![Contacto › Mensajes](capturas/9-3-mensajes.png)
+*Contacto › Mensajes (datos de muestra).*
+
 ### 9.4 Página de resultados de búsqueda
 
 Sale al pulsar **Buscar** o **Ver todos los resultados** en cualquier buscador del sitio. Busca en el título y el texto de las **noticias**, **eventos** y **páginas**, y en los nombres de los **29 numerales** de Transparencia.
@@ -755,6 +878,12 @@ Sale al pulsar **Buscar** o **Ver todos los resultados** en cualquier buscador d
 **Textos:** en **Ajustes › INAP › Página de resultados de búsqueda**: el título, las sugerencias (una por renglón) y el título y texto de la tarjeta de cursos. Las frases con el total («5 resultados para…») se arman solas.
 
 > Para que una noticia salga primero, sus palabras clave deben estar en el **título**: la búsqueda da más peso al título que al texto.
+
+![Página de resultados de búsqueda](capturas/9-4-busqueda-sitio.png)
+*Resultados de búsqueda, con pestañas por tipo.*
+
+![Ajustes › INAP, Página de resultados de búsqueda](capturas/9-4-busqueda-ajustes.png)
+*Ajustes › INAP: Página de resultados de búsqueda.*
 
 ---
 

@@ -45,7 +45,8 @@ Para una demo, escribir el aviso en Ajustes › INAP.
 
 ## Qué se edita en el administrador
 
-Guía paso a paso para quien administra el contenido: [docs/manual-de-uso.md](docs/manual-de-uso.md).
+Guía paso a paso para quien administra el contenido: [docs/manual-de-uso.md](docs/manual-de-uso.md), con capturas en `docs/capturas/`.
+El mismo manual se publica como sitio (Astro + Starlight, en Vercel) desde [`manual/`](manual/README.md).
 
 Pensado para Comunicación Social con el rol **Editor** (sin plugins):
 
@@ -89,3 +90,15 @@ cada fila abre una carpeta. Las fechas de «Actualizado el…» y los resúmenes
 Pendiente de definir con la Unidad quién pega cada mes los enlaces y quién los valida.
 
 El formulario de solicitud valida los datos pero **no envía ni guarda nada**: falta definir cómo se reciben.
+
+## Manual en línea y capturas
+
+`docs/manual-de-uso.md` es la única fuente del manual. El sitio de `manual/` lo parte en páginas al compilar.
+Cada cambio del tema que se vea en el administrador o en el sitio lleva, en el mismo commit:
+
+1. La parte del manual actualizada (o una nueva, con su número, en el índice y en «Buscar por tarea»).
+2. Las capturas nuevas o rehechas: `cd manual && npm run capturas` (todas) o `npm run capturas -- 5-2` (solo las que empiezan así).
+   Una captura nueva se agrega a la lista de `manual/scripts/capturas.mjs` y se enlaza en el manual con `![…](capturas/archivo.png)`.
+3. `cd manual && npm run build` sin errores (avisa si un enlace interno o una captura no existe).
+
+Ramas (git flow): `main` = lo publicado (Vercel publica el manual desde aquí); `develop` = lo que sigue; cada cambio en `feature/<nombre>` desde `develop`.
