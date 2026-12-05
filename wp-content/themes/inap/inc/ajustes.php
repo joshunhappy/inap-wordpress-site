@@ -277,6 +277,8 @@ function inap_ajustes_actualizar_defectos(): void
         'inap_contacto' => [
             'horario' => 'Lunes a viernes, de 8:00 a 16:30',
             'destinatario' => 'informacion@inap.gob.gt',
+            'faq_url' => '#',
+            'delegaciones_url' => '#',
         ],
         'inap_transparencia' => [
             'presupuestaria_descripcion' => 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón.',
