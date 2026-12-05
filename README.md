@@ -46,7 +46,7 @@ Para una demo, escribir el aviso en Ajustes › INAP.
 ## Qué se edita en el administrador
 
 Guía paso a paso para quien administra el contenido: el **manual de uso**, con capturas, en su propio repositorio
-`inap-wordpress-manual` (sitio en Vercel). En la computadora de desarrollo va junto a este: `../manual-wordpress/`.
+`inap-wordpress-manual`, publicado en https://inap-wordpress-manual.vercel.app/. En la computadora de desarrollo va junto a este: `../manual-wordpress/`.
 
 Pensado para Comunicación Social con el rol **Editor** (sin plugins):
 
