@@ -233,11 +233,11 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                     ['faq_titulo', 'Tarjeta 1: título', 'text', 'Preguntas frecuentes', ''],
                     ['faq_texto', 'Tarjeta 1: texto', 'textarea', 'Respuestas a las dudas más comunes sobre inscripción, constancias y acceso al Aula virtual.', ''],
                     ['faq_meta', 'Tarjeta 1: línea de abajo', 'text', 'Revísalas antes de escribirnos', ''],
-                    ['faq_url', 'Tarjeta 1: dirección', 'url', '#', 'Ej.: /preguntas-frecuentes/'],
+                    ['faq_url', 'Tarjeta 1: dirección', 'url', '/preguntas-frecuentes/', ''],
                     ['delegaciones_titulo', 'Tarjeta 2: título', 'text', 'Nuestras delegaciones', ''],
                     ['delegaciones_texto', 'Tarjeta 2: texto', 'textarea', 'Direcciones, correos y teléfonos de las sedes del INAP en Petén, Cobán y Noroccidente.', ''],
                     ['delegaciones_meta', 'Tarjeta 2: línea de abajo', 'text', '3 delegaciones regionales', ''],
-                    ['delegaciones_url', 'Tarjeta 2: dirección', 'url', '#', 'Ej.: /delegaciones/'],
+                    ['delegaciones_url', 'Tarjeta 2: dirección', 'url', '/institucion/delegaciones/', ''],
                 ],
             ],
             'Formulario' => [
