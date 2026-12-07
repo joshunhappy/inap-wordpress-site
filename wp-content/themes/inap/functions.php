@@ -5,7 +5,7 @@
 
 defined('ABSPATH') || exit;
 
-const INAP_VERSION = '0.11.0';
+const INAP_VERSION = '0.12.0';
 
 require_once __DIR__ . '/inc/ajustes.php';
 require_once __DIR__ . '/inc/menus.php';
@@ -17,6 +17,7 @@ require_once __DIR__ . '/inc/busqueda.php';
 require_once __DIR__ . '/inc/contacto.php';
 require_once __DIR__ . '/inc/preguntas.php';
 require_once __DIR__ . '/inc/delegaciones.php';
+require_once __DIR__ . '/inc/secciones.php';
 require_once __DIR__ . '/inc/transparencia-admin.php';
 require_once __DIR__ . '/inc/transparencia.php';
 
@@ -31,6 +32,7 @@ function inap_semilla(): void
     inap_semilla_contacto();
     inap_semilla_preguntas();
     inap_semilla_ayuda();
+    inap_semilla_secciones();
     inap_ajustes_actualizar_defectos();
 }
 
