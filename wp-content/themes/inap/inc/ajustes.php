@@ -138,6 +138,10 @@ const INAP_ICONOS = [
     'mail' => 'Correo',
     'phone' => 'Teléfono',
     'circle-help' => 'Ayuda',
+    'user' => 'Persona',
+    'shield-check' => 'Escudo',
+    'eye' => 'Ojo',
+    'chart-no-axes-column' => 'Barras',
 ];
 
 add_action('admin_init', function () {

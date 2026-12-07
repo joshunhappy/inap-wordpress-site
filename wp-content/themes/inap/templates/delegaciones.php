@@ -17,9 +17,9 @@ $tel = function (string $telefono): string {
 };
 
 get_header();
-// «Institución» aún no tiene página: sale en el breadcrumb sin enlace.
-inap_breadcrumb([['Inicio', home_url('/')], ['Institución', null], [$t('titulo'), null]]);
-inap_back_link('Inicio', home_url('/'));
+$institucion = inap_seccion_txt('institucion', 'titulo');
+inap_breadcrumb([['Inicio', home_url('/')], [$institucion, inap_seccion_url('institucion')], [$t('titulo'), null]]);
+inap_back_link($institucion, inap_seccion_url('institucion'));
 ?>
 <main id="contenido" tabindex="-1" class="relative">
   <?php inap_ondas(); ?>
