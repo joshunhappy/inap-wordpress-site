@@ -5,7 +5,7 @@
 
 defined('ABSPATH') || exit;
 
-const INAP_VERSION = '0.10.2';
+const INAP_VERSION = '0.11.0';
 
 require_once __DIR__ . '/inc/ajustes.php';
 require_once __DIR__ . '/inc/menus.php';
@@ -15,6 +15,8 @@ require_once __DIR__ . '/inc/noticias.php';
 require_once __DIR__ . '/inc/buscador.php';
 require_once __DIR__ . '/inc/busqueda.php';
 require_once __DIR__ . '/inc/contacto.php';
+require_once __DIR__ . '/inc/preguntas.php';
+require_once __DIR__ . '/inc/delegaciones.php';
 require_once __DIR__ . '/inc/transparencia-admin.php';
 require_once __DIR__ . '/inc/transparencia.php';
 
@@ -27,6 +29,8 @@ function inap_semilla(): void
     inap_semilla_eventos();
     inap_semilla_noticias();
     inap_semilla_contacto();
+    inap_semilla_preguntas();
+    inap_semilla_ayuda();
     inap_ajustes_actualizar_defectos();
 }
 
@@ -129,11 +133,42 @@ function inap_breadcrumb(array $items): void
     echo '<div class="relative z-10 hidden bg-surface-muted lg:block"><nav aria-label="Breadcrumb" class="breadcrumbs mx-auto max-w-360 px-30 py-3 text-sm"><ul>';
     $last = count($items) - 1;
     foreach ($items as $i => [$label, $url]) {
-        echo $i === $last || !$url
-            ? '<li><span aria-current="page">' . esc_html($label) . '</span></li>'
-            : '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
+        echo match (true) {
+            $i === $last => '<li><span aria-current="page">' . esc_html($label) . '</span></li>',
+            !$url => '<li><span>' . esc_html($label) . '</span></li>', // sección sin página todavía
+            default => '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>',
+        };
     }
     echo '</ul></nav></div>';
+}
+
+/**
+ * Tarjeta gris junto al título de la página (Contacto, Preguntas frecuentes, Delegaciones): ícono (solo
+ * en computadora), título, texto y botón. $clase = posición en la cuadrícula de la página.
+ */
+function inap_tarjeta_lateral(string $id, string $icono, string $titulo, string $texto_html, string $boton, string $url, string $clase = ''): void
+{
+    ?>
+    <section aria-labelledby="<?php echo esc_attr($id); ?>" class="flex flex-col items-start gap-3 rounded-box bg-surface-subtle p-5 lg:p-6 <?php echo esc_attr($clase); ?>">
+      <span class="hidden size-12 items-center justify-center rounded-field bg-base-100 text-primary-text lg:flex"><?php echo inap_icon($icono, 24); ?></span>
+      <h2 id="<?php echo esc_attr($id); ?>" class="text-xl font-semibold text-base-content"><?php echo esc_html($titulo); ?></h2>
+      <?php if ($texto_html !== '') : ?>
+        <p class="text-sm text-neutral-text"><?php echo $texto_html; ?></p>
+      <?php endif; ?>
+      <?php if ($boton !== '') : ?>
+        <a href="<?php echo esc_url($url); ?>" class="btn btn-outline btn-primary w-full lg:w-auto"><?php echo esc_html($boton); ?></a>
+      <?php endif; ?>
+    </section>
+    <?php
+}
+
+/** Ondas de marca detrás del encabezado de una página interior. */
+function inap_ondas(): void
+{
+    printf(
+        '<div class="pointer-events-none absolute inset-0 overflow-hidden"><img src="%s" alt="" width="1440" height="411" class="absolute top-0 left-1/2 h-[411px] w-[1440px] max-w-none -translate-x-1/2 lg:h-auto lg:w-full" /></div>',
+        esc_url(get_theme_file_uri('assets/brand/waves-lines.svg'))
+    );
 }
 
 /** Enlace «Regresar» de celular, en lugar del breadcrumb. */
