@@ -43,6 +43,10 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-barra]')) closeMega();
   });
+  // Un enlace que no cambia de página (ancla de la misma página o «#») dejaría el panel abierto: se cierra al pulsarlo.
+  megaButtons.forEach((b) => $('#' + b.getAttribute('aria-controls'))?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeMega();
+  }));
   // Con teclado: el panel se cierra cuando el foco sale del botón y de su panel (Tab después del último enlace).
   megaButtons.forEach((b) => b.closest('li')?.addEventListener('focusout', (e) => {
     if (b.getAttribute('aria-expanded') === 'true' && e.relatedTarget && !b.closest('li').contains(e.relatedTarget)) closeMega();
@@ -58,6 +62,8 @@
     opener('[aria-controls="nav-menu"]', false);
     opener('[aria-controls="nav-buscar"]', true);
     $('[aria-label="Cerrar menú"]', menu)?.addEventListener('click', () => menu.close());
+    // Igual que en los mega menús: un enlace a otra parte de la misma página cierra el menú.
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.close(); });
     $$('button[aria-controls^="nav-sec-"]', menu).forEach((b) => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', String(open));
