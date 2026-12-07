@@ -317,6 +317,8 @@ function inap_semilla_menus(): void
         'Eventos' => home_url('/eventos/'),
         'Contacto', 'Contáctanos' => home_url('/contacto/'),
         'Preguntas frecuentes' => home_url('/preguntas-frecuentes/'),
+        'Institución', 'Conócenos' => home_url('/institucion/'),
+        'Quiénes somos', 'Misión y visión' => home_url('/institucion/#quienes-somos'),
         'Delegaciones', 'Nuestras delegaciones' => home_url('/institucion/delegaciones/'),
         default => '#',
     };
