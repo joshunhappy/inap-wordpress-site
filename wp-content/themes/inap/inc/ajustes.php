@@ -142,6 +142,9 @@ const INAP_ICONOS = [
     'shield-check' => 'Escudo',
     'eye' => 'Ojo',
     'chart-no-axes-column' => 'Barras',
+    'chart-pie' => 'Gráfica circular',
+    'trending-up' => 'Tendencia',
+    'download' => 'Descarga',
 ];
 
 add_action('admin_init', function () {
@@ -283,6 +286,9 @@ function inap_ajustes_actualizar_defectos(): void
             'destinatario' => 'informacion@inap.gob.gt',
             'faq_url' => '#',
             'delegaciones_url' => '#',
+        ],
+        'inap_inicio_fortalecimiento' => [
+            'enlace_url' => '#',
         ],
         'inap_transparencia' => [
             'presupuestaria_descripcion' => 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón.',

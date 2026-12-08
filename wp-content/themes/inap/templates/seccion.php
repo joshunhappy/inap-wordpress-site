@@ -1,8 +1,9 @@
 <?php
 /**
- * Página de sección (Figma «Sitio institucional • Desktop/Mobile • Light • Institución», y las demás de la
- * fila «PÁGINAS DE SECCIÓN»). Computadora: encabezado | tarjeta destacada; Quiénes somos (Institución);
- * grupos de Section Cards, 3 por fila si el grupo tiene 3, si no 2. Celular: una columna, sin cuadros de ícono.
+ * Página de sección (Figma «Sitio institucional • Desktop/Mobile • Light • Formación | Fortalecimiento
+ * institucional | Institución», fila «PÁGINAS DE SECCIÓN»). Computadora: encabezado con botones | tarjeta
+ * destacada; Quiénes somos (Institución); grupos de Section Cards (2 por fila con 1, 2 o 4 tarjetas, si no 3)
+ * o de chips. Celular: una columna, botones a todo el ancho, sin cuadros de ícono.
  */
 defined('ABSPATH') || exit;
 
@@ -11,6 +12,7 @@ $t = fn (string $campo) => inap_seccion_txt($clave, $campo);
 $def = inap_seccion_def($clave);
 $grupos = inap_seccion_grupos($clave);
 $valores = inap_seccion_lista($t('valores'));
+$botones = inap_seccion_botones($clave);
 
 get_header();
 inap_breadcrumb([['Inicio', home_url('/')], [$t('titulo'), null]]);
@@ -24,6 +26,13 @@ inap_back_link('Inicio', home_url('/'));
       <h1 class="text-4xl font-bold text-base-content lg:text-5xl lg:leading-[1]"><?php echo esc_html($t('titulo')); ?></h1>
       <?php if ($t('intro') !== '') : ?>
         <p class="text-base text-neutral-text lg:text-lg lg:leading-7"><?php echo esc_html($t('intro')); ?></p>
+      <?php endif; ?>
+      <?php if ($botones) : ?>
+        <div class="flex flex-col gap-3 lg:flex-row">
+          <?php foreach ($botones as $i => [$texto, $url]) : ?>
+            <a href="<?php echo esc_url(inap_url($url)); ?>" class="btn <?php echo $i === 0 ? 'btn-primary' : 'btn-outline btn-primary'; ?>"><?php echo esc_html($texto); ?></a>
+          <?php endforeach; ?>
+        </div>
       <?php endif; ?>
     </header>
 
@@ -66,7 +75,15 @@ inap_back_link('Inicio', home_url('/'));
             <h2 id="<?php echo esc_attr($g['id']); ?>-titulo" class="text-2xl font-semibold text-base-content"><?php echo esc_html($g['titulo']); ?></h2>
             <?php if ($g['intro'] !== '') : ?><p class="text-base leading-7 text-neutral-text"><?php echo esc_html($g['intro']); ?></p><?php endif; ?>
           </div>
-          <ul class="grid gap-4 lg:gap-6 <?php echo count($g['tarjetas']) === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'; ?>">
+          <?php if ($g['chips']) : ?>
+            <ul class="flex flex-wrap gap-2">
+              <?php foreach ($g['chips'] as [$nombre, $url]) : ?>
+                <li><a href="<?php echo esc_url(inap_url($url)); ?>" class="inline-flex min-h-9 items-center rounded-full border border-base-border px-4 py-2 text-sm font-medium text-base-content hover:bg-surface-subtle <?php echo INAP_FOCUS; ?>"><?php echo esc_html($nombre); ?></a></li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+          <?php if ($g['tarjetas']) : ?>
+          <ul class="grid gap-4 lg:gap-6 <?php echo inap_seccion_columnas(count($g['tarjetas'])) === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'; ?>">
             <?php foreach ($g['tarjetas'] as $c) :
                 $enlace = $c['url'] !== '';
                 $tag = $enlace ? 'a' : 'div';
@@ -85,6 +102,7 @@ inap_back_link('Inicio', home_url('/'));
               </li>
             <?php endforeach; ?>
           </ul>
+          <?php endif; ?>
         </section>
       <?php endforeach; ?>
     </div>
