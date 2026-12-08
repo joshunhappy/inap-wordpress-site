@@ -1,21 +1,23 @@
 <?php
 /**
- * Páginas de sección (Figma fila «PÁGINAS DE SECCIÓN»): Institución, y después Formación, Fortalecimiento
- * y Recursos. Cada una es una ruta propia (/institucion/…) con encabezado, tarjeta destacada y grupos de
- * tarjetas de sección (Section Card). Todo se edita en Secciones › <nombre>.
+ * Páginas de sección (Figma fila «PÁGINAS DE SECCIÓN»): Formación, Fortalecimiento e Institución; falta
+ * Recursos. Cada una es una ruta propia (/formacion/…) con encabezado (y botones), tarjeta destacada y
+ * grupos de tarjetas de sección (Section Card) o de chips. Todo se edita en Secciones › <nombre>.
  *
- * Para agregar una página: una entrada en inap_secciones() y sus campos en inap_seccion_campos().
+ * Para agregar una página: una entrada en inap_secciones() y su contenido en inap_seccion_def().
  */
 
 defined('ABSPATH') || exit;
 
 /** Tarjetas por grupo (las que sobran vienen vacías, para agregar una sin tocar el tema). */
-const INAP_SECCION_TARJETAS = 4;
+const INAP_SECCION_TARJETAS = 6;
 
 /** Páginas de sección: clave => [dirección, nombre en el menú del administrador]. */
 function inap_secciones(): array
 {
     return [
+        'formacion' => ['/formacion/', 'Formación'],
+        'fortalecimiento' => ['/fortalecimiento/', 'Fortalecimiento'],
         'institucion' => ['/institucion/', 'Institución'],
     ];
 }
@@ -48,14 +50,22 @@ add_filter('document_title_parts', function ($partes) {
 });
 
 /**
- * Grupos con sus tarjetas visibles: [['id', 'titulo', 'intro', 'tarjetas' => [[icono, titulo, texto, meta, url], …]], …].
- * Una tarjeta sale si está marcada «Mostrar» y tiene título; un grupo sin tarjetas no sale.
+ * Grupos visibles: [['id', 'titulo', 'intro', 'tarjetas' => [[icono, titulo, texto, meta, url], …], 'chips' => [[nombre, url], …]], …].
+ * Una tarjeta sale si está marcada «Mostrar» y tiene título; un grupo sin tarjetas ni chips no sale.
  */
 function inap_seccion_grupos(string $clave): array
 {
     $t = fn (string $campo) => inap_seccion_txt($clave, $campo);
     $grupos = [];
     foreach (inap_seccion_def($clave)['grupos'] as $g => $def) {
+        if (is_string($def[2])) {
+            // Grupo de chips: «Nombre» o «Nombre | dirección»; sin dirección, a la agenda académica.
+            $chips = array_map(fn ($c) => [$c[0], $c[1] !== '' ? $c[1] : inap_seccion_plataforma()], inap_seccion_lista($t("g{$g}_chips")));
+            if ($chips && $t("g{$g}_titulo") !== '') {
+                $grupos[] = ['id' => sanitize_title($t("g{$g}_titulo")), 'titulo' => $t("g{$g}_titulo"), 'intro' => $t("g{$g}_intro"), 'tarjetas' => [], 'chips' => $chips];
+            }
+            continue;
+        }
         $tarjetas = [];
         for ($n = 1; $n <= INAP_SECCION_TARJETAS; $n++) {
             $p = "g{$g}_t{$n}_";
@@ -64,10 +74,46 @@ function inap_seccion_grupos(string $clave): array
             }
         }
         if ($tarjetas && $t("g{$g}_titulo") !== '') {
-            $grupos[] = ['id' => sanitize_title($t("g{$g}_titulo")), 'titulo' => $t("g{$g}_titulo"), 'intro' => $t("g{$g}_intro"), 'tarjetas' => $tarjetas];
+            $grupos[] = ['id' => sanitize_title($t("g{$g}_titulo")), 'titulo' => $t("g{$g}_titulo"), 'intro' => $t("g{$g}_intro"), 'tarjetas' => $tarjetas, 'chips' => []];
         }
     }
     return $grupos;
+}
+
+/** Botones visibles del encabezado: [[texto, url], …]. Sale si está marcado y tiene texto y dirección. */
+function inap_seccion_botones(string $clave): array
+{
+    $botones = [];
+    for ($n = 1; $n <= count(inap_seccion_def($clave)['botones'] ?? []); $n++) {
+        $texto = inap_seccion_txt($clave, "boton{$n}_texto");
+        $url = inap_seccion_txt($clave, "boton{$n}_url");
+        if (inap_seccion_txt($clave, "boton{$n}_mostrar") === '1' && $texto !== '' && $url !== '') {
+            $botones[] = [$texto, $url];
+        }
+    }
+    return $botones;
+}
+
+/**
+ * Columnas de un grupo en computadora: 2 si tiene 1, 2 o 4 tarjetas; si no, 3 (la última fila queda a la izquierda).
+ */
+function inap_seccion_columnas(int $tarjetas): int
+{
+    return in_array($tarjetas, [1, 2, 4], true) ? 2 : 3;
+}
+
+/**
+ * Direcciones de Ajustes › INAP para los valores iniciales. Se leen de la opción directamente: inap_ajuste()
+ * llamaría a inap_ajustes_grupos() desde su propio filtro.
+ */
+function inap_seccion_plataforma(): string
+{
+    return untrailingslashit(((array) get_option('inap_ajustes', []))['plataforma_url'] ?? '' ?: INAP_PLATAFORMA);
+}
+
+function inap_seccion_aula(): string
+{
+    return ((array) get_option('inap_ajustes', []))['aula_url'] ?? '';
 }
 
 /** «Nombre | descripción» por renglón → [[nombre, descripción], …]. */
@@ -86,17 +132,80 @@ function inap_seccion_lista(string $texto): array
 /* ── Contenido de cada página (textos de los diseños) ─────────────────────── */
 
 /**
- * Definición de una página: destacado y grupos de tarjetas, cada tarjeta = [icono, título, texto, meta, dirección].
- * 'quienes' = bloque Misión, Visión y Valores (solo Institución).
+ * Definición de una página: botones [[texto, dirección], …], destacado y grupos. Grupo = [título, texto,
+ * tarjetas] con tarjeta = [icono, título, texto, meta, dirección], o [título, texto, 'chips por renglón'].
+ * 'quienes' = bloque Misión, Visión y Valores (solo Institución). 'menu' = elementos de menú que la página
+ * recibe si aún apuntan a «#» (inap_semilla_secciones()).
  */
 function inap_seccion_def(string $clave): array
 {
+    $agenda = inap_seccion_plataforma();
     return match ($clave) {
+        'formacion' => [
+            'titulo' => 'Formación',
+            'intro' => 'Cursos, diplomados, posgrados y programas para fortalecer las competencias de quienes sirven al Estado. Elige tu curso en la agenda académica o empieza por una guía.',
+            'botones' => [['Ver agenda académica', $agenda], ['Ir al Aula virtual', inap_seccion_aula()]],
+            'destacado' => ['file-text', 'Oferta Académica 2026', 'Todos los cursos, diplomados y posgrados del año en un solo documento.', 'Descargar PDF', ''],
+            'menu' => ['Formación' => '', 'Cursos con opción a certificación' => $agenda, 'Cursos y diplomados' => $agenda, 'Estudios de posgrado' => $agenda, 'Investigación y asesoría técnica' => $agenda]
+                + array_fill_keys(['Modernización del Estado', 'Gestión administrativa', 'Ética y transparencia', 'Liderazgo y comunicación', 'Planificación y gestión pública', 'Derechos humanos e inclusión', 'Desarrollo territorial', 'Finanzas públicas', 'Investigación y conocimiento'], $agenda)
+                + ['Cómo inscribirse' => '/preguntas-frecuentes/'],
+            'grupos' => [
+                1 => ['Agenda académica', 'La agenda académica está en la plataforma de cursos, donde también te inscribes.', [
+                    ['award', 'Cursos con opción a certificación', 'Valida tus competencias con un certificado oficial.', 'En la agenda académica', $agenda],
+                    ['book-open', 'Cursos y diplomados', 'Formación continua a tu ritmo, en línea y presencial.', 'En la agenda académica', $agenda],
+                    ['graduation-cap', 'Estudios de posgrado', 'Maestrías y doctorados en gestión pública.', 'En la agenda académica', $agenda],
+                    ['lightbulb', 'Investigación y asesoría técnica', 'Acompañamiento a instituciones con investigación aplicada.', 'En la agenda académica', $agenda],
+                ]],
+                2 => ['Áreas de formación', 'Cada área agrupa cursos de la agenda académica.', "Modernización del Estado\nGestión administrativa\nÉtica y transparencia\nLiderazgo y comunicación\nPlanificación y gestión pública\nDerechos humanos e inclusión\nDesarrollo territorial\nFinanzas públicas\nInvestigación y conocimiento"],
+                3 => ['Programas', '', [
+                    ['graduation-cap', 'Maestría en Gestión Pública Local INAP-USAC', 'Posgrado en convenio con la Universidad de San Carlos de Guatemala.', 'Programa', ''],
+                    ['building-2', 'Diplomado en Gerencia Pública', 'Herramientas de gestión para mandos medios y directivos.', 'Programa', ''],
+                    ['monitor', 'Transformación digital e IA en el gobierno', 'Gestión pública en la era digital e inteligencia artificial.', 'Programa', ''],
+                    ['users', 'Yo sé de género', 'Curso en alianza con ONU Mujeres.', 'Programa', ''],
+                    ['chart-no-axes-column', 'Taller de facilitadores INAP–SESAN', 'Índice de gobernanza en seguridad alimentaria y nutricional.', 'Programa', ''],
+                ]],
+                4 => ['Empieza aquí', '', [
+                    ['user', 'Para servidores públicos', 'Rutas de formación según tu puesto.', 'Guía', ''],
+                    ['landmark', 'Para gobiernos locales', 'Formación para municipalidades y consejos de desarrollo.', 'Guía', ''],
+                    ['clipboard-check', 'Cómo inscribirse', 'Guía paso a paso para inscribirte en un curso.', 'Guía', '/preguntas-frecuentes/'],
+                ]],
+            ],
+        ],
+        'fortalecimiento' => [
+            'titulo' => 'Fortalecimiento institucional',
+            'intro' => 'Asesoría, programas a la medida e instrumentos de medición para que las instituciones del Estado mejoren su gestión y generen valor público.',
+            'botones' => [['Solicitar asesoría', '/contacto/'], ['Ver casos de fortalecimiento', '#casos-de-fortalecimiento']],
+            'destacado' => ['download', 'Agenda de servicios', 'Cursos, diplomados, posgrados y asistencia técnica que el INAP ofrece a las instituciones.', 'Descargar PDF', ''],
+            'menu' => ['Fortalecimiento' => ''],
+            'grupos' => [
+                1 => ['Servicios', '', [
+                    ['calendar', 'Agenda de servicios', 'Programas a la medida de tu institución.', 'PDF', ''],
+                    ['handshake', 'Asesoría y asistencia técnica', 'Diagnóstico y acompañamiento para mejorar la gestión.', 'Servicio', ''],
+                    ['chart-pie', 'Modelo de gestión por procesos', 'Guía para la gestión institucional del sector público por procesos.', '1 documento', ''],
+                    ['file-text', 'Formatos y lineamientos', 'Plantillas y lineamientos descargables.', '6 documentos', ''],
+                ]],
+                2 => ['Instrumentos de medición', 'Encuestas, entrevistas e instrumentos de verificación para el diagnóstico institucional.', [
+                    ['trending-up', 'Direccionamiento estratégico', 'Encuesta, entrevista e instrumento de verificación.', '4 documentos', ''],
+                    ['monitor', 'Tecnologías y sistemas de información', 'Encuesta, entrevista e instrumento de verificación.', '4 documentos', ''],
+                    ['chart-no-axes-column', 'Gestión por procesos', 'Mapa de macroproceso y procesos.', '2 documentos', ''],
+                    ['scale', 'Marco normativo', 'Guía para la gestión del marco normativo.', '1 documento', ''],
+                    ['users', 'Habilidades gerenciales', 'Test de autoevaluación de habilidades gerenciales básicas.', '1 documento', ''],
+                ]],
+                3 => ['Casos de fortalecimiento', 'Diagnósticos, planes de mejora y modelos de gestión elaborados con cada institución.', [
+                    ['shield-check', 'COPADEH', 'Informe de diagnóstico institucional.', '1 documento', ''],
+                    ['clipboard-check', 'Hospital Nacional de Salud Mental Federico Mora', 'Gestión por procesos: diagnóstico, plan de mejora e informe final.', '5 documentos', ''],
+                    ['chart-pie', 'Instituto Nacional de Estadística (INE)', 'Informe de diagnóstico institucional.', '1 documento', ''],
+                    ['building-2', 'Viceministerio de MIPYME', 'Propuesta de modelo de gestión por procesos.', '1 documento', ''],
+                    ['globe', 'Viceministerio del Agua', 'Propuesta de modelo de gestión por procesos.', '1 documento', ''],
+                ]],
+            ],
+        ],
         'institucion' => [
             'titulo' => 'Institución',
             'intro' => 'El INAP es el órgano técnico de la Administración Pública responsable del desarrollo administrativo de las instituciones del Estado, para que sean eficientes y eficaces (Decreto 25-80 del Congreso de la República).',
             'destacado' => ['scale', 'Marco legal y organigrama', 'Ley Orgánica, Reglamento Orgánico Interno, Plan Estratégico Institucional y organigrama 2024.', 'Ver documentos', ''],
             'quienes' => true,
+            'menu' => ['Institución' => '', 'Conócenos' => '', 'Quiénes somos' => '#quienes-somos', 'Misión y visión' => '#quienes-somos'],
             'grupos' => [
                 1 => ['Conócenos', '', [
                     ['users', 'Autoridades', 'Junta Directiva y Despacho Superior.', 'Gerencia y subgerencias', ''],
@@ -145,6 +254,15 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                 ],
             ],
         ];
+        foreach ($def['botones'] ?? [] as $i => [$b_texto, $b_url]) {
+            $n = $i + 1;
+            array_push(
+                $secciones['Encabezado']['campos'],
+                ["boton{$n}_mostrar", "Botón {$n}: mostrar", 'checkbox', '1', $n === 1 ? 'Los botones van bajo la descripción; el 1 es azul y el 2 con borde.' : ''],
+                ["boton{$n}_texto", "Botón {$n}: texto", 'text', $b_texto, ''],
+                ["boton{$n}_url", "Botón {$n}: dirección", 'url', $b_url, 'Ej.: /contacto/, #casos-de-fortalecimiento o https://…. Sin dirección, no sale.'],
+            );
+        }
         if (!empty($def['quienes'])) {
             $secciones['Quiénes somos'] = [
                 'intro' => 'Misión, visión y valores, antes de las tarjetas.',
@@ -160,9 +278,14 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
         }
         foreach ($def['grupos'] as $g => [$g_titulo, $g_intro, $tarjetas]) {
             $campos = [
-                ["g{$g}_titulo", 'Título del grupo', 'text', $g_titulo, 'Un grupo sin tarjetas no sale.'],
+                ["g{$g}_titulo", 'Título del grupo', 'text', $g_titulo, is_string($tarjetas) ? '' : 'Un grupo sin tarjetas no sale.'],
                 ["g{$g}_intro", 'Texto bajo el título', 'textarea', $g_intro, ''],
             ];
+            if (is_string($tarjetas)) {
+                $campos[] = ["g{$g}_chips", 'Chips', 'textarea', $tarjetas, 'Uno por renglón, en orden. Cada chip lleva a la agenda académica; para otra dirección, escríbelo así: «Finanzas públicas | https://…».'];
+                $secciones["Grupo {$g}: {$g_titulo}"] = ['campos' => $campos];
+                continue;
+            }
             for ($n = 1; $n <= INAP_SECCION_TARJETAS; $n++) {
                 [$icono, $titulo, $texto, $meta, $url] = $tarjetas[$n - 1] ?? ['file-text', '', '', '', ''];
                 $p = "g{$g}_t{$n}_";
@@ -177,7 +300,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
         }
         $grupos["inap_seccion_{$clave}"] = [
             'pagina' => $nombre,
-            'intro' => "Textos y tarjetas de la página {$nombre}. Las tarjetas salen en este orden: 3 por fila si el grupo tiene 3, si no, 2 por fila.",
+            'intro' => "Textos y tarjetas de la página {$nombre}. Las tarjetas salen en este orden: 2 por fila si el grupo tiene 1, 2 o 4; si no, 3 por fila.",
             'ver' => $ruta,
             'secciones' => $secciones,
         ];
@@ -195,22 +318,45 @@ add_action('admin_menu', function () {
 
 /* ── Menús que apuntaban a «#» ────────────────────────────────────────────── */
 
+/**
+ * Lleva a cada página de sección los elementos de menú que aún apuntan a «#» ('menu' en inap_seccion_def():
+ * '' = la página, «#ancla» = una parte de ella, otra dirección = esa). Una vez por página: lo que el
+ * Editor cambie después no se toca.
+ */
 function inap_semilla_secciones(): void
 {
-    if (get_option('inap_semilla_secciones')) {
+    // Hasta 0.12.1 la opción guardaba la versión (solo existía Institución); desde 0.13.0, las páginas ya hechas.
+    $hechas = get_option('inap_semilla_secciones');
+    $hechas = is_array($hechas) ? $hechas : ($hechas ? ['institucion'] : []);
+    $nuevas = array_diff(array_keys(inap_secciones()), $hechas);
+    if (!$nuevas) {
         return;
     }
-    update_option('inap_semilla_secciones', INAP_VERSION, false);
-    $destinos = [
-        'Institución' => inap_seccion_url('institucion'),
-        'Conócenos' => inap_seccion_url('institucion'),
-        'Quiénes somos' => inap_seccion_url('institucion') . '#quienes-somos',
-        'Misión y visión' => inap_seccion_url('institucion') . '#quienes-somos',
-    ];
+    update_option('inap_semilla_secciones', array_merge($hechas, $nuevas), false);
+    $destinos = [];
+    foreach ($nuevas as $clave) {
+        foreach (inap_seccion_def($clave)['menu'] ?? [] as $titulo => $url) {
+            $destinos[$titulo] = match (true) {
+                $url === '' => inap_seccion_url($clave),
+                str_starts_with($url, '#') => inap_seccion_url($clave) . $url,
+                default => inap_url($url),
+            };
+        }
+    }
     foreach (wp_get_nav_menus() as $menu) {
         foreach ((array) wp_get_nav_menu_items($menu) as $item) {
             if (isset($destinos[$item->title]) && in_array($item->url, ['#', ''], true)) {
                 update_post_meta($item->ID, '_menu_item_url', $destinos[$item->title]);
+            }
+            if (in_array('formacion', $nuevas, true) && $item->title === 'Formación') {
+                // El pie del panel decía «Ver toda la agenda académica»; ahora lleva a la página Formación.
+                if (get_post_meta($item->ID, '_inap_hub', true) === 'Ver toda la agenda académica') {
+                    update_post_meta($item->ID, '_inap_hub', 'Ver formación');
+                }
+            }
+            if (in_array('fortalecimiento', $nuevas, true) && $item->title === 'Fortalecimiento' && in_array(get_post_meta($item->ID, '_inap_dest_url', true), ['', '#'], true)) {
+                // Botón «Solicitar asesoría» de la tarjeta del panel.
+                update_post_meta($item->ID, '_inap_dest_url', home_url('/contacto/'));
             }
         }
     }
