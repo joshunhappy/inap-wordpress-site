@@ -80,7 +80,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                 ['boton_texto', 'Botón: texto', 'text', 'Ver agenda de servicios', ''],
                 ['boton_url', 'Botón: enlace', 'url', '#', ''],
                 ['enlace_texto', 'Enlace: texto', 'text', 'Casos de fortalecimiento', ''],
-                ['enlace_url', 'Enlace: enlace', 'url', '#', ''],
+                ['enlace_url', 'Enlace: enlace', 'url', '/fortalecimiento/#casos-de-fortalecimiento', ''],
             ],
         ],
     ];
