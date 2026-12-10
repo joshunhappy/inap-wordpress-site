@@ -30,7 +30,7 @@ inap_back_link('Inicio', home_url('/'));
       <?php if ($botones) : ?>
         <div class="flex flex-col gap-3 lg:flex-row">
           <?php foreach ($botones as $i => [$texto, $url]) : ?>
-            <a href="<?php echo esc_url(inap_url($url)); ?>" class="btn <?php echo $i === 0 ? 'btn-primary' : 'btn-outline btn-primary'; ?>"><?php echo esc_html($texto); ?></a>
+            <a href="<?php echo esc_url(inap_url($url)); ?>"<?php echo inap_externo($url); ?> class="btn <?php echo $i === 0 ? 'btn-primary' : 'btn-outline btn-primary'; ?>"><?php echo esc_html($texto) . inap_nueva_pestana($url); ?></a>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>
@@ -97,7 +97,7 @@ inap_back_link('Inicio', home_url('/'));
           <?php if ($g['chips']) : ?>
             <ul class="flex flex-wrap gap-2">
               <?php foreach ($g['chips'] as [$nombre, $url]) : ?>
-                <li><a href="<?php echo esc_url(inap_url($url)); ?>" class="inline-flex min-h-9 items-center rounded-full border border-base-border px-4 py-2 text-sm font-medium text-base-content hover:bg-surface-subtle <?php echo INAP_FOCUS; ?>"><?php echo esc_html($nombre); ?></a></li>
+                <li><a href="<?php echo esc_url(inap_url($url)); ?>"<?php echo inap_externo($url); ?> class="inline-flex min-h-9 items-center rounded-full border border-base-border px-4 py-2 text-sm font-medium text-base-content hover:bg-surface-subtle <?php echo INAP_FOCUS; ?>"><?php echo esc_html($nombre) . inap_nueva_pestana($url); ?></a></li>
               <?php endforeach; ?>
             </ul>
           <?php endif; ?>
@@ -108,10 +108,10 @@ inap_back_link('Inicio', home_url('/'));
                 $tag = $enlace ? 'a' : 'div';
                 ?>
               <li>
-                <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($c['url'])) . '"' : ''; ?> class="group flex h-full flex-col gap-4 rounded-box border border-base-border bg-base-100 p-5 lg:p-6<?php echo $enlace ? ' hover:bg-surface-subtle ' . INAP_FOCUS : ''; ?>">
+                <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($c['url'])) . '"' . inap_externo($c['url']) : ''; ?> class="group flex h-full flex-col gap-4 rounded-box border border-base-border bg-base-100 p-5 lg:p-6<?php echo $enlace ? ' hover:bg-surface-subtle ' . INAP_FOCUS : ''; ?>">
                   <span class="hidden size-12 items-center justify-center rounded-sm bg-surface-subtle text-primary-text group-hover:bg-base-100 lg:flex"><?php echo inap_icon($c['icono'] ?: 'file-text', 24); ?></span>
                   <span class="flex flex-1 flex-col gap-2">
-                    <span class="text-xl font-semibold text-base-content"><?php echo esc_html($c['titulo']); ?></span>
+                    <span class="text-xl font-semibold text-base-content"><?php echo esc_html($c['titulo']) . inap_nueva_pestana($c['url']); ?></span>
                     <?php if ($c['texto'] !== '') : ?><span class="text-sm text-neutral-text"><?php echo esc_html($c['texto']); ?></span><?php endif; ?>
                   </span>
                   <?php if ($c['meta'] !== '' || $enlace) : ?>
