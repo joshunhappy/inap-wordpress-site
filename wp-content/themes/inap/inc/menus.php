@@ -202,13 +202,13 @@ function inap_mega_lateral(WP_Post $item): string
         return '';
     }
     $m = fn (string $k) => (string) get_post_meta($item->ID, "_inap_dest_{$k}", true);
-    return inap_tpl('mega-destacado', [
+    return inap_externo_html(inap_tpl('mega-destacado', [
         'icono' => esc_attr($m('icono') ?: 'file-text'),
         'titulo' => esc_html($m('titulo')),
         'texto' => esc_html($m('texto')),
         'boton' => esc_html($m('boton') ?: 'Ver más'),
         'url' => esc_url($m('url') ?: '#'),
-    ]);
+    ]), $m('url'));
 }
 
 /* ── Pie ──────────────────────────────────────────────────────────────────── */
@@ -218,7 +218,7 @@ function inap_pie(): string
     $columnas = array_map(fn ($nodo, $i) => inap_tpl('pie-columna', [
         'id' => 'pie-col' . ($i + 1),
         'titulo' => esc_html($nodo['item']->title),
-        'enlaces' => inap_tpl_lista(array_map(fn ($l) => inap_tpl('pie-enlace', inap_menu_vars($l['item'])), $nodo['hijos'])),
+        'enlaces' => inap_tpl_lista(array_map(fn ($l) => inap_externo_html(inap_tpl('pie-enlace', inap_menu_vars($l['item'])), $l['item']->url), $nodo['hijos'])),
     ]), inap_menu('pie'), array_keys(inap_menu('pie')));
 
     return inap_tpl('footer', inap_contacto_vars(true) + [

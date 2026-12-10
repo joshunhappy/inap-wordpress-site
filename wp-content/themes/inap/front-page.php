@@ -240,10 +240,10 @@ get_header();
       <ul class="grid gap-5 lg:grid-cols-3 lg:gap-6">
         <?php foreach ($recursos as $n) : ?>
           <li>
-            <a href="<?php echo esc_url(inap_url($r("recurso{$n}_url"))); ?>" class="group flex h-full flex-col gap-4 rounded-box border border-base-border bg-base-100 p-6 hover:bg-surface-subtle <?php echo INAP_FOCUS; ?>">
+            <a href="<?php echo esc_url(inap_url($r("recurso{$n}_url"))); ?>"<?php echo inap_externo($r("recurso{$n}_url")); ?> class="group flex h-full flex-col gap-4 rounded-box border border-base-border bg-base-100 p-6 hover:bg-surface-subtle <?php echo INAP_FOCUS; ?>">
               <span class="flex size-12 items-center justify-center rounded-sm bg-surface-subtle text-primary-text group-hover:bg-base-100"><?php echo inap_icon($r("recurso{$n}_icono"), 24); ?></span>
               <span class="flex flex-col gap-2">
-                <span class="text-xl font-semibold text-base-content"><?php echo esc_html($r("recurso{$n}_titulo")); ?></span>
+                <span class="text-xl font-semibold text-base-content"><?php echo esc_html($r("recurso{$n}_titulo")) . inap_nueva_pestana($r("recurso{$n}_url")); ?></span>
                 <span class="text-sm text-neutral-text"><?php echo esc_html($r("recurso{$n}_texto")); ?></span>
               </span>
               <span class="mt-auto flex items-center gap-2 text-sm text-neutral-text"><span class="flex-1"><?php echo esc_html($r("recurso{$n}_meta")); ?></span><?php echo inap_icon('arrow-right', 20, 'shrink-0 text-primary-text'); ?></span>

@@ -5,7 +5,7 @@
 
 defined('ABSPATH') || exit;
 
-const INAP_VERSION = '0.14.0';
+const INAP_VERSION = '0.14.1';
 
 require_once __DIR__ . '/inc/ajustes.php';
 require_once __DIR__ . '/inc/menus.php';
@@ -35,6 +35,7 @@ function inap_semilla(): void
     inap_semilla_ayuda();
     inap_semilla_secciones();
     inap_semilla_revista();
+    inap_semilla_menus_externos();
     inap_ajustes_actualizar_defectos();
 }
 
@@ -147,6 +148,39 @@ function inap_breadcrumb(array $items): void
 }
 
 /**
+ * Enlaces a otros sitios (Issuu, CECODINAP…): se abren en una pestaña nueva para que el sitio del INAP siga
+ * abierto. inap_externo() = atributos para <a>; inap_nueva_pestana() = aviso para lectores de pantalla,
+ * dentro del enlace.
+ */
+function inap_es_externo(string $url): bool
+{
+    $host = wp_parse_url($url, PHP_URL_HOST);
+    return $host && preg_match('#^https?://#i', $url) && strcasecmp($host, (string) wp_parse_url(home_url(), PHP_URL_HOST)) !== 0;
+}
+
+function inap_externo(string $url): string
+{
+    return inap_es_externo($url) ? ' target="_blank" rel="noopener"' : '';
+}
+
+function inap_nueva_pestana(string $url): string
+{
+    return inap_es_externo($url) ? '<span class="sr-only"> (se abre en una pestaña nueva)</span>' : '';
+}
+
+/** Lo mismo sobre HTML ya armado (plantillas de parts/): agrega los atributos y el aviso al enlace a $url. */
+function inap_externo_html(string $html, string $url): string
+{
+    if (!inap_es_externo($url)) {
+        return $html;
+    }
+    $href = 'href="' . esc_url($url) . '"';
+    $html = str_replace($href, $href . ' target="_blank" rel="noopener"', $html);
+    $fin = strrpos($html, '</a>');
+    return $fin === false ? $html : substr_replace($html, inap_nueva_pestana($url) . '</a>', $fin, 4);
+}
+
+/**
  * Tarjeta gris junto al título de la página (Contacto, Preguntas frecuentes, Delegaciones): ícono (solo
  * en computadora), título, texto y botón. $clase = posición en la cuadrícula de la página.
  */
@@ -160,7 +194,7 @@ function inap_tarjeta_lateral(string $id, string $icono, string $titulo, string 
         <p class="text-sm text-neutral-text"><?php echo $texto_html; ?></p>
       <?php endif; ?>
       <?php if ($boton !== '') : ?>
-        <a href="<?php echo esc_url($url); ?>" class="btn btn-outline btn-primary w-full lg:w-auto"><?php echo esc_html($boton); ?></a>
+        <a href="<?php echo esc_url($url); ?>"<?php echo inap_externo($url); ?> class="btn btn-outline btn-primary w-full lg:w-auto"><?php echo esc_html($boton) . inap_nueva_pestana($url); ?></a>
       <?php endif; ?>
     </section>
     <?php
