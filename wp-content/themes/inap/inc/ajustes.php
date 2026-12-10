@@ -133,6 +133,7 @@ const INAP_ICONOS = [
     'calendar' => 'Calendario',
     'megaphone' => 'Megáfono',
     'monitor' => 'Computadora',
+    'pencil' => 'Lápiz',
     'globe' => 'Mundo',
     'map-pin' => 'Ubicación',
     'mail' => 'Correo',
@@ -289,6 +290,11 @@ function inap_ajustes_actualizar_defectos(): void
         ],
         'inap_inicio_fortalecimiento' => [
             'enlace_url' => '#',
+        ],
+        'inap_inicio_recursos' => [
+            'recurso1_url' => '#',
+            'recurso2_url' => '#',
+            'recurso3_url' => '#',
         ],
         'inap_transparencia' => [
             'presupuestaria_descripcion' => 'Informes mensuales de asesorías contratadas, ingresos propios y contrataciones por renglón.',

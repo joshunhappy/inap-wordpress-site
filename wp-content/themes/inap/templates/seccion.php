@@ -1,8 +1,8 @@
 <?php
 /**
  * Página de sección (Figma «Sitio institucional • Desktop/Mobile • Light • Formación | Fortalecimiento
- * institucional | Institución», fila «PÁGINAS DE SECCIÓN»). Computadora: encabezado con botones | tarjeta
- * destacada; Quiénes somos (Institución); grupos de Section Cards (2 por fila con 1, 2 o 4 tarjetas, si no 3)
+ * institucional | Recursos | Institución», fila «PÁGINAS DE SECCIÓN»). Computadora: encabezado con botones |
+ * tarjeta destacada; Quiénes somos (Institución); revista (Recursos: edición actual y 5 anteriores); grupos de Section Cards (2 por fila con 1, 2 o 4 tarjetas, si no 3)
  * o de chips. Celular: una columna, botones a todo el ancho, sin cuadros de ícono.
  */
 defined('ABSPATH') || exit;
@@ -65,6 +65,25 @@ inap_back_link('Inicio', home_url('/'));
                 </div>
               <?php endforeach; ?>
             </dl>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if (!empty($def['revista']) && $t('revista_mostrar') === '1' && ($ediciones = inap_revista_ediciones(6))) :
+          $actual = array_shift($ediciones);
+          ?>
+        <section id="revista" aria-labelledby="revista-titulo" class="flex scroll-mt-6 flex-col gap-6">
+          <h2 id="revista-titulo" class="text-2xl font-semibold text-base-content"><?php echo esc_html($t('revista_titulo')); ?></h2>
+          <?php inap_revista_actual($actual); ?>
+          <?php if ($ediciones) : ?>
+            <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5 lg:gap-6">
+              <?php foreach ($ediciones as $e) {
+                  inap_revista_tarjeta($e);
+              } ?>
+            </ul>
+          <?php endif; ?>
+          <?php if ($t('revista_enlace') !== '') : ?>
+            <p class="pt-2"><a href="<?php echo esc_url(inap_revista_url()); ?>" class="link text-sm font-semibold text-primary-text <?php echo INAP_FOCUS; ?>"><?php echo esc_html($t('revista_enlace')); ?></a></p>
           <?php endif; ?>
         </section>
       <?php endif; ?>
