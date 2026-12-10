@@ -97,9 +97,9 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
     }
 
     $recursos = [
-        ['book-open', 'Revista INAP', 'Análisis y experiencias para una gestión pública basada en evidencia.', '7ma. edición'],
-        ['landmark', 'Centro de Consulta Digital (CECODINAP)', 'Boletines, bibliografías y documentos de consulta en línea.', 'Sitio externo'],
-        ['scale', 'Legislación', 'Código Municipal, Ley del IUSI, Código Tributario y otras normas de consulta.', '3 documentos'],
+        ['book-open', 'Revista INAP', 'Análisis y experiencias para una gestión pública basada en evidencia.', '7ma. edición', '/recursos/revista/'],
+        ['landmark', 'Centro de Consulta Digital (CECODINAP)', 'Boletines, bibliografías y documentos de consulta en línea.', 'Sitio externo', INAP_CECODINAP],
+        ['scale', 'Legislación', 'Código Municipal, Ley del IUSI, Código Tributario y otras normas de consulta.', '3 documentos', '/recursos/#legislacion'],
     ];
     $secciones_recursos = [
         'Encabezado' => [
@@ -110,7 +110,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
             ],
         ],
     ];
-    foreach ($recursos as $i => [$icono, $titulo, $texto, $meta]) {
+    foreach ($recursos as $i => [$icono, $titulo, $texto, $meta, $url]) {
         $n = $i + 1;
         $secciones_recursos["Tarjeta {$n}"] = [
             'campos' => inap_inicio_tarjeta('recurso', $n, [
@@ -119,7 +119,7 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                 ['titulo', 'Título', 'text', $titulo, ''],
                 ['texto', 'Texto', 'textarea', $texto, ''],
                 ['meta', 'Línea inferior', 'text', $meta, 'Por ejemplo, la edición, «Sitio externo» o cuántos documentos hay.'],
-                ['url', 'Enlace', 'url', '#', ''],
+                ['url', 'Enlace', 'url', $url, ''],
             ]),
         ];
     }

@@ -1,13 +1,18 @@
 <?php
 /**
- * Páginas de sección (Figma fila «PÁGINAS DE SECCIÓN»): Formación, Fortalecimiento e Institución; falta
- * Recursos. Cada una es una ruta propia (/formacion/…) con encabezado (y botones), tarjeta destacada y
- * grupos de tarjetas de sección (Section Card) o de chips. Todo se edita en Secciones › <nombre>.
+ * Páginas de sección (Figma fila «PÁGINAS DE SECCIÓN»): Formación, Fortalecimiento, Recursos e Institución.
+ * Cada una es una ruta propia (/formacion/…) con encabezado (y botones), tarjeta destacada y grupos de
+ * tarjetas de sección (Section Card) o de chips; Recursos lleva además el bloque de la revista
+ * (inc/revista.php). Todo se edita en Secciones › <nombre>.
  *
  * Para agregar una página: una entrada en inap_secciones() y su contenido en inap_seccion_def().
  */
 
 defined('ABSPATH') || exit;
+
+/** Centro de Consulta Digital del INAP y documentos del INAP en Issuu (la revista). */
+const INAP_CECODINAP = 'https://cecodinap.inap.gob.gt/';
+const INAP_ISSUU = 'https://issuu.com/inapgobgt/docs/';
 
 /** Tarjetas por grupo (las que sobran vienen vacías, para agregar una sin tocar el tema). */
 const INAP_SECCION_TARJETAS = 6;
@@ -18,6 +23,7 @@ function inap_secciones(): array
     return [
         'formacion' => ['/formacion/', 'Formación'],
         'fortalecimiento' => ['/fortalecimiento/', 'Fortalecimiento'],
+        'recursos' => ['/recursos/', 'Recursos'],
         'institucion' => ['/institucion/', 'Institución'],
     ];
 }
@@ -134,12 +140,14 @@ function inap_seccion_lista(string $texto): array
 /**
  * Definición de una página: botones [[texto, dirección], …], destacado y grupos. Grupo = [título, texto,
  * tarjetas] con tarjeta = [icono, título, texto, meta, dirección], o [título, texto, 'chips por renglón'].
- * 'quienes' = bloque Misión, Visión y Valores (solo Institución). 'menu' = elementos de menú que la página
+ * 'quienes' = bloque Misión, Visión y Valores (solo Institución). 'revista' = bloque de la revista (solo
+ * Recursos). 'menu' = elementos de menú que la página
  * recibe si aún apuntan a «#» (inap_semilla_secciones()).
  */
 function inap_seccion_def(string $clave): array
 {
     $agenda = inap_seccion_plataforma();
+    $cecodinap = INAP_CECODINAP;
     return match ($clave) {
         'formacion' => [
             'titulo' => 'Formación',
@@ -197,6 +205,27 @@ function inap_seccion_def(string $clave): array
                     ['chart-pie', 'Instituto Nacional de Estadística (INE)', 'Informe de diagnóstico institucional.', '1 documento', ''],
                     ['building-2', 'Viceministerio de MIPYME', 'Propuesta de modelo de gestión por procesos.', '1 documento', ''],
                     ['globe', 'Viceministerio del Agua', 'Propuesta de modelo de gestión por procesos.', '1 documento', ''],
+                ]],
+            ],
+        ],
+        'recursos' => [
+            'titulo' => 'Recursos',
+            'intro' => 'Revista, legislación y centro de consulta digital para estudiar y aplicar la gestión pública. Todo el material es de libre acceso.',
+            'botones' => [['Ir a CECODINAP', $cecodinap]],
+            'destacado' => ['mail', 'CECODINAP', 'Centro de Consulta Digital del INAP: documentos, boletines y bibliografías.', 'Sitio externo', $cecodinap],
+            'revista' => true,
+            'menu' => ['Recursos' => '', 'Recursos formativos' => '', 'CECODINAP' => $cecodinap, 'Revista INAP' => '/recursos/revista/', 'Envía tu aporte' => '/contacto/',
+                '7ma. edición' => INAP_ISSUU . 'revista_7_edicio_n', '6ta. edición' => INAP_ISSUU . 'revista_6_edicion',
+                'Decreto 12-2002' => '#legislacion', 'Decreto 15-98' => '#legislacion', 'Decreto 6-91' => '#legislacion'],
+            'grupos' => [
+                1 => ['Biblioteca', '', [
+                    ['globe', 'CECODINAP', 'Centro de Consulta Digital del INAP: documentos, boletines y bibliografías.', 'Sitio externo', $cecodinap],
+                    ['pencil', 'Envía tu aporte', 'Comparte tu investigación o experiencia con el INAP.', 'Formulario', '/contacto/'],
+                ]],
+                2 => ['Legislación', 'Leyes de consulta frecuente en la gestión pública municipal y tributaria.', [
+                    ['scale', 'Decreto 12-2002', 'Código Municipal.', 'PDF', ''],
+                    ['scale', 'Decreto 15-98', 'Ley del Impuesto Único sobre Inmuebles (IUSI).', 'PDF', ''],
+                    ['scale', 'Decreto 6-91', 'Código Tributario.', 'PDF', ''],
                 ]],
             ],
         ],
@@ -262,6 +291,16 @@ add_filter('inap_ajustes_grupos', function (array $grupos) {
                 ["boton{$n}_texto", "Botón {$n}: texto", 'text', $b_texto, ''],
                 ["boton{$n}_url", "Botón {$n}: dirección", 'url', $b_url, 'Ej.: /contacto/, #casos-de-fortalecimiento o https://…. Sin dirección, no sale.'],
             );
+        }
+        if (!empty($def['revista'])) {
+            $secciones['Revista'] = [
+                'intro' => 'La edición actual en grande y las 5 anteriores, antes de las tarjetas. Las ediciones se agregan en Revista › Agregar edición.',
+                'campos' => [
+                    ['revista_mostrar', 'Mostrar', 'checkbox', '1', ''],
+                    ['revista_titulo', 'Título', 'text', 'Revista Con Enfoque Público', ''],
+                    ['revista_enlace', 'Texto del enlace a la página de la revista', 'text', 'Ver todas las ediciones', 'Vacío = no sale.'],
+                ],
+            ];
         }
         if (!empty($def['quienes'])) {
             $secciones['Quiénes somos'] = [
@@ -357,6 +396,10 @@ function inap_semilla_secciones(): void
             if (in_array('fortalecimiento', $nuevas, true) && $item->title === 'Fortalecimiento' && in_array(get_post_meta($item->ID, '_inap_dest_url', true), ['', '#'], true)) {
                 // Botón «Solicitar asesoría» de la tarjeta del panel.
                 update_post_meta($item->ID, '_inap_dest_url', home_url('/contacto/'));
+            }
+            if (in_array('recursos', $nuevas, true) && $item->title === 'Recursos' && in_array(get_post_meta($item->ID, '_inap_dest_url', true), ['', '#'], true)) {
+                // Botón «Leer edición» de la tarjeta del panel: la 7ma. edición en Issuu.
+                update_post_meta($item->ID, '_inap_dest_url', INAP_ISSUU . 'revista_7_edicio_n');
             }
         }
     }
