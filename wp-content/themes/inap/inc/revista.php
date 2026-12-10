@@ -69,12 +69,12 @@ function inap_revista_actual(array $e, string $titulo_tag = 'h3'): void
     $enlace = $e['url'] !== '';
     $tag = $enlace ? 'a' : 'div';
     ?>
-    <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($e['url'])) . '"' : ''; ?> class="group relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-secondary p-5 text-secondary-content lg:flex-row lg:items-end lg:p-6<?php echo $enlace ? ' ' . INAP_FOCUS : ''; ?>">
+    <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($e['url'])) . '"' . inap_externo($e['url']) : ''; ?> class="group relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-secondary p-5 text-secondary-content lg:flex-row lg:items-end lg:p-6<?php echo $enlace ? ' ' . INAP_FOCUS : ''; ?>">
       <span class="pointer-events-none absolute top-32 left-0 -z-10 hidden w-[486px] origin-top-left -rotate-15 opacity-20 lg:block" aria-hidden="true"><?php echo inap_revista_portada($e['portada'], 'aspect-[486/630] w-full rounded-2xl object-cover'); ?></span>
       <img src="<?php echo esc_url(get_theme_file_uri('assets/brand/waves-lines.svg')); ?>" alt="" width="1440" height="411" class="pointer-events-none absolute top-1/2 right-0 -z-10 h-[411px] w-[1440px] max-w-none -translate-y-1/2 opacity-15" />
       <?php echo inap_revista_portada($e['portada'], 'aspect-[278/360] w-36 shrink-0 rounded-lg object-cover lg:w-[278px]'); ?>
       <span class="flex min-w-0 flex-1 flex-col gap-4 self-stretch lg:justify-end lg:gap-6">
-        <<?php echo $titulo_tag; ?> class="text-2xl font-bold group-hover:underline lg:text-4xl lg:leading-10"><?php echo esc_html($e['titulo']); ?></<?php echo $titulo_tag; ?>>
+        <<?php echo $titulo_tag; ?> class="text-2xl font-bold group-hover:underline lg:text-4xl lg:leading-10"><?php echo esc_html($e['titulo']) . inap_nueva_pestana($e['url']); ?></<?php echo $titulo_tag; ?>>
         <span class="flex items-center gap-2 text-sm"><span class="flex-1"><?php echo esc_html($e['meta']); ?></span><?php echo $enlace ? inap_icon('arrow-right', 20, 'shrink-0') : ''; ?></span>
       </span>
     </<?php echo $tag; ?>>
@@ -88,10 +88,10 @@ function inap_revista_tarjeta(array $e): void
     $tag = $enlace ? 'a' : 'div';
     ?>
     <li>
-      <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($e['url'])) . '"' : ''; ?> class="group flex h-full flex-col gap-4 rounded-box lg:gap-6<?php echo $enlace ? ' ' . INAP_FOCUS : ''; ?>">
+      <<?php echo $tag; ?><?php echo $enlace ? ' href="' . esc_url(inap_url($e['url'])) . '"' . inap_externo($e['url']) : ''; ?> class="group flex h-full flex-col gap-4 rounded-box lg:gap-6<?php echo $enlace ? ' ' . INAP_FOCUS : ''; ?>">
         <?php echo inap_revista_portada($e['portada'], 'aspect-[312/408] w-full rounded-lg object-cover', 'medium_large'); ?>
         <span class="flex flex-1 flex-col justify-end gap-4">
-          <span class="flex-1 text-sm text-base-content<?php echo $enlace ? ' group-hover:underline' : ''; ?>"><?php echo esc_html($e['titulo']); ?></span>
+          <span class="flex-1 text-sm text-base-content<?php echo $enlace ? ' group-hover:underline' : ''; ?>"><?php echo esc_html($e['titulo']) . inap_nueva_pestana($e['url']); ?></span>
           <span class="flex items-center gap-2 text-sm text-neutral-text"><span class="flex-1"><?php echo esc_html($e['meta']); ?></span><?php echo $enlace ? inap_icon('arrow-right', 20, 'shrink-0 text-primary-text') : ''; ?></span>
         </span>
       </<?php echo $tag; ?>>

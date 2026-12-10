@@ -386,6 +386,8 @@ function inap_semilla_secciones(): void
         foreach ((array) wp_get_nav_menu_items($menu) as $item) {
             if (isset($destinos[$item->title]) && in_array($item->url, ['#', ''], true)) {
                 update_post_meta($item->ID, '_menu_item_url', $destinos[$item->title]);
+                // Otro sitio (Issuu, CECODINAP): en una pestaña nueva.
+                inap_es_externo($destinos[$item->title]) && update_post_meta($item->ID, '_menu_item_target', '_blank');
             }
             if (in_array('formacion', $nuevas, true) && $item->title === 'Formación') {
                 // El pie del panel decía «Ver toda la agenda académica»; ahora lleva a la página Formación.
@@ -400,6 +402,25 @@ function inap_semilla_secciones(): void
             if (in_array('recursos', $nuevas, true) && $item->title === 'Recursos' && in_array(get_post_meta($item->ID, '_inap_dest_url', true), ['', '#'], true)) {
                 // Botón «Leer edición» de la tarjeta del panel: la 7ma. edición en Issuu.
                 update_post_meta($item->ID, '_inap_dest_url', INAP_ISSUU . 'revista_7_edicio_n');
+            }
+        }
+    }
+}
+
+/**
+ * 0.14.1: los elementos de menú que 0.14.0 llevó a las ediciones en Issuu se abren en una pestaña nueva.
+ * Una sola vez, solo si siguen en la misma pestaña.
+ */
+function inap_semilla_menus_externos(): void
+{
+    if (get_option('inap_semilla_menus_externos')) {
+        return;
+    }
+    update_option('inap_semilla_menus_externos', INAP_VERSION, false);
+    foreach (wp_get_nav_menus() as $menu) {
+        foreach ((array) wp_get_nav_menu_items($menu) as $item) {
+            if (str_starts_with($item->url, INAP_ISSUU) && $item->target !== '_blank') {
+                update_post_meta($item->ID, '_menu_item_target', '_blank');
             }
         }
     }

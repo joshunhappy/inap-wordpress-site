@@ -26,7 +26,7 @@ inap_back_link(inap_seccion_txt('recursos', 'titulo'), inap_seccion_url('recurso
       <?php endif; ?>
       <?php if ($actual && $actual['url'] !== '' && $t('boton') !== '') : ?>
         <div class="flex flex-col lg:flex-row">
-          <a href="<?php echo esc_url(inap_url($actual['url'])); ?>" class="btn btn-primary"><?php echo esc_html($t('boton')); ?></a>
+          <a href="<?php echo esc_url(inap_url($actual['url'])); ?>"<?php echo inap_externo($actual['url']); ?> class="btn btn-primary"><?php echo esc_html($t('boton')) . inap_nueva_pestana($actual['url']); ?></a>
         </div>
       <?php endif; ?>
     </header>
